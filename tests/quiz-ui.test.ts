@@ -200,6 +200,21 @@ describe("mountReveals", () => {
     assert.equal(button.hidden, true);
   });
 
+  it("opens the button when the browser puts the learner's text back", () => {
+    const dom = new JSDOM(`<!doctype html><body>
+      <div class="reveal" id="r3" data-min-chars="5">
+        <textarea></textarea><button type="button" data-reveal>Show</button><div class="reveal-answer">A</div>
+      </div></body>`);
+    mountReveals(dom.window.document);
+    const textarea = dom.window.document.querySelector("textarea");
+    const button = dom.window.document.querySelector<HTMLButtonElement>("button[data-reveal]");
+    assert.ok(textarea && button);
+    textarea.value = "Long enough"; // no event: browsers do this silently
+    assert.equal(button.disabled, true);
+    dom.window.dispatchEvent(new dom.window.Event("pageshow"));
+    assert.equal(button.disabled, false);
+  });
+
   it("restores a saved draft", () => {
     const dom = new JSDOM(`<!doctype html><body>
       <div class="reveal" id="r2" data-min-chars="5">

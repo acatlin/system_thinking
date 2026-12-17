@@ -247,9 +247,9 @@
           <caption>One change at a time, for twenty weeks</caption>
           <thead><tr><th scope="col">Change</th><th scope="col">Waiting in week 8</th><th scope="col">Waiting in week 20</th><th scope="col">Turned away</th></tr></thead>
           <tbody>
-            <tr data-change="nothing"><th scope="row">Change nothing</th><td>78</td><td>113</td><td>142</td></tr>
-            <tr data-change="faster"><th scope="row">Answer each call a minute faster</th><td>65</td><td>113</td><td>104</td></tr>
-            <tr data-change="page"><th scope="row">Build the status page</th><td>98</td><td>113</td><td>177</td></tr>
+            <tr data-change="nothing"><th scope="row">Change nothing</th><td>78</td><td>113</td><td>156</td></tr>
+            <tr data-change="faster"><th scope="row">Answer each call a minute faster</th><td>65</td><td>113</td><td>113</td></tr>
+            <tr data-change="page"><th scope="row">Build the status page</th><td>98</td><td>113</td><td>194</td></tr>
             <tr data-change="mechanic"><th scope="row">Hire a third mechanic for two weeks</th><td>0</td><td>108</td><td>0</td></tr>
             <tr data-change="tell"><th scope="row">Tell customers before they ask</th><td>26</td><td>51</td><td>0</td></tr>
             <tr data-change="promise"><th scope="row">Promise a day that the plan can keep</th><td>31</td><td>78</td><td>0</td></tr>
@@ -266,7 +266,7 @@
     <li><strong>The third mechanic works, until the next busy fortnight.</strong> Relief like that is worth paying for if you use it to change the loop.</li>
     <li><strong>Telling customers first cuts a link.</strong> A late bike no longer makes a call, so the pile shrinks by itself.</li>
   </ul>
-  <p><strong>How far can you trust this?</strong> It is a sketch, and every number in it is invented. We checked how much it depends on our guesses. If the status page took less than about a minute and a half for each bike, it would be a little better than doing nothing, and the shop would still fill up. If more than about a third of the customers who were told phoned all the same, telling them first would stop working. The model also leaves out customers who give up and go to another shop.</p>
+  <p><strong>How far can you trust this?</strong> It is a sketch, and every number in it is invented. We checked how much it depends on our guesses. If the status page took less than about a minute and a half for each bike, it would be a little better than doing nothing, and the shop would still fill up. If more than about a third of the customers who were told phoned all the same, telling them first would stop working. Promising a day that the plan can keep works only because the 58 customers who are already waiting get a new day too. If they kept the old one, the pile would grow again after the busy fortnight. The model also leaves out customers who give up and go to another shop.</p>
 
   <div class="reveal" id="loop-own" data-min-chars="80">
     <h3>Think first: a loop of your own</h3>
@@ -336,7 +336,7 @@ Use 200 words or fewer.</pre></div>
           "prompt": "Which of these changes is on the information rung?",
           "options": ["Show the agent its failed check", "Give the agent two more tries", "Let one agent write the files", "Ask for twice as much detail"],
           "answer": 0,
-          "why": "The agent finds out something that it did not know, in time to act on it. The second and the fourth are numbers, and the third is a rule."
+          "why": "The agent finds out something that it did not know, in time to act on it. More tries and more detail are numbers, and who may write the files is a rule."
         },
         {
           "id": "loop-4",

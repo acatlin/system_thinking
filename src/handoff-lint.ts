@@ -30,7 +30,7 @@ const PARTS: readonly Part[] = [
   {
     name: "What you may not decide",
     signs:
-      /\b(?:may not|must not|not yours|already (?:settled|decided)|out of scope|leave .{1,30} alone|(?:do not|don't|never) (?:\w+ )?(?:decide|change|choose|pick|invent|guess|edit|alter|move|swap|add|remove|delete|touch|send|promise|offer|fix))\b/iu,
+      /\b(?:may not|must not|not yours|already (?:settled|decided)|out of scope|leave .{1,30} alone|(?:do not|don't|never|cannot|can't|should not|shouldn't) (?:\w+ )?(?:decide|change|choose|pick|invent|guess|edit|alter|move|swap|add|remove|delete|touch|send|promise|offer|fix))\b/iu,
     missing: "What you may not decide: say what is settled, and what to do about a disagreement.",
   },
   {
@@ -45,21 +45,26 @@ const PARTS: readonly Part[] = [
   },
 ];
 
-/** Words that point at something a new agent has never seen. */
+/**
+ * Words that point at something a new agent has never seen. "How you know" is fine, so it is matched
+ * as well and then left out. (Looking behind a match would stop the whole script in older Safaris.)
+ */
 const INSIDER =
-  /\b(as (?:we )?(?:discussed|agreed|mentioned|said)|as before|as usual|the usual|like last time|the above|see above|earlier in (?:this|our) chat|(?<!\bhow )you know(?! (?:it is|it's|that it is) done)|same as the others?)\b/giu;
+  /\b(as (?:we )?(?:discussed|agreed|mentioned|said)|as before|as usual|the usual|like last time|the above|see above|earlier in (?:this|our) chat|(?:how )?you know(?! (?:it is|it's|that it is) done)|same as the others?)\b/giu;
 
 /** Words that sound like a standard and cannot be checked. */
 const VAGUE = /\b(looks? good|high[- ]quality|good quality|as needed|as appropriate|where necessary|etc\.?|and so on|properly|nicely|professional)(?=\W|$)/giu;
 
 function unique(text: string, pattern: RegExp): string[] {
-  return [...new Set([...text.matchAll(pattern)].map((match) => match[0].toLowerCase()))];
+  const found = [...text.matchAll(pattern)].map((match) => match[0].toLowerCase());
+  return [...new Set(found.filter((phrase) => !phrase.startsWith("how ")))];
 }
 
-/** The text without its comments, the kit's hints, and headings that have nothing written under them. */
+/** The text with straight apostrophes, and without its comments, the kit's hints, and headings that have nothing under them. */
 export function written(text: string): string {
   const isHeading = (line: string): boolean => /^\s*#{1,6}\s/u.test(line);
   const lines = text
+    .replace(/[\u2018\u2019]/gu, "'")
     .replace(/<!--[\s\S]*?(?:-->|$)/gu, "")
     .replace(/^[ \t]*\*Hint:.*\*[ \t]*$/gmu, "")
     .split(/\r?\n/u)

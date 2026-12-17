@@ -86,6 +86,8 @@ Mensah, Q113, has just told us that they are bringing a dog. bookings.csv is up 
 
 Run the checker. How many places needed the change? How many would it have been with three separate agents?
 
+*Does your plan already have Mensah in the Meadow? Then nobody would have to move. Give the dog to Gupta, Q107, instead, in the file and in the prompt.*
+
 ## 7. Advise Ines (35 minutes)
 
 Fill in the table in `work/recommendation.md` with your own numbers. Then write 200 to 300 words for Ines. Which way should Quillbrook use for a weekend like this one? What would have to change for you to advise a different way?

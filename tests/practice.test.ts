@@ -53,7 +53,7 @@ describe("mountSorter", () => {
       const input = section.querySelector<HTMLInputElement>(`input[name="demo-${row}"][value="${value}"]`);
       assert.ok(input);
       input.checked = true;
-      input.dispatchEvent(new view.Event("change"));
+      input.dispatchEvent(new view.Event("change", { bubbles: true }));
     };
     const reasons = section.querySelectorAll<HTMLElement>(".sorter-why");
     assert.equal(reasons[0]?.hidden, true);
@@ -66,6 +66,54 @@ describe("mountSorter", () => {
     assert.match(reasons[0]?.textContent ?? "", /^Yes\./u);
     pick(1, "missing");
     assert.match(section.querySelector(".sorter-score")?.textContent ?? "", /All 2/u);
+  });
+
+  it("gives nothing away while the arrow keys pass over the other groups", () => {
+    const { section, view } = sorterPage(SORTER);
+    mountSorter(section);
+    const [first, second] = [...section.querySelectorAll("fieldset")];
+    const reason = section.querySelector<HTMLElement>(".sorter-why");
+    const score = section.querySelector<HTMLElement>(".sorter-score");
+    const input = first?.querySelector<HTMLInputElement>('input[value="known"]');
+    assert.ok(first && second && reason && score && input);
+    const arrow = (): void => {
+      input.dispatchEvent(new view.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      input.checked = true;
+      input.dispatchEvent(new view.Event("change", { bubbles: true }));
+    };
+
+    arrow();
+    assert.equal(reason.textContent, "Press Enter to check this choice.");
+    assert.match(score.textContent ?? "", /^0 of 2/u);
+    input.dispatchEvent(new view.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    assert.match(reason.textContent ?? "", /^Yes\./u);
+    assert.match(score.textContent ?? "", /^1 of 2/u);
+
+    arrow();
+    assert.match(reason.textContent ?? "", /^Press Enter/u);
+    input.dispatchEvent(new view.KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+    input.dispatchEvent(new view.FocusEvent("focusout", { relatedTarget: second.querySelector("input"), bubbles: true }));
+    assert.match(reason.textContent ?? "", /^Yes\./u, "moving on checks the choice as well");
+  });
+
+  it("tells a screen reader whether the choice was right, from a region that is always there", () => {
+    const { section } = sorterPage(SORTER);
+    mountSorter(section);
+    const reason = section.querySelector<HTMLElement>(".sorter-why");
+    const region = reason?.closest('[role="status"]');
+    assert.ok(region && region !== reason);
+    assert.equal(region.hasAttribute("hidden"), false);
+  });
+
+  it("catches up with choices that the browser puts back when the reader returns", () => {
+    const { section, view } = sorterPage(SORTER);
+    mountSorter(section);
+    const input = section.querySelector<HTMLInputElement>('input[value="known"]');
+    assert.ok(input);
+    input.checked = true; // no event: browsers do this silently
+    view.dispatchEvent(new view.Event("pageshow"));
+    assert.match(section.querySelector(".sorter-why")?.textContent ?? "", /^Yes\./u);
+    assert.match(section.querySelector(".sorter-score")?.textContent ?? "", /^1 of 2/u);
   });
 
   it("words the score for each case", () => {
@@ -109,6 +157,22 @@ describe("lintHandoff", () => {
     assert.ok(messages.some((message) => message.includes('"the usual"')));
     assert.ok(messages.some((message) => message.includes('"as discussed"')));
     assert.ok(messages.some((message) => message.includes('"look good"')));
+  });
+
+  it("reads a curly apostrophe, and other ways to say no", () => {
+    const part = (line: string): boolean | undefined =>
+      lintHandoff(`Goal: tell each guest where to park.\n${line}`).find((finding) => finding.message.includes("What you may not decide"))?.good;
+    for (const line of ["Don\u2019t change the times.", "You cannot change the times.", "You should not move anybody."]) {
+      assert.equal(part(line), true, line);
+    }
+    assert.equal(part("The times are in the plan for today."), false);
+  });
+
+  it("knows 'how you know' from 'you know'", () => {
+    const phrases = (line: string): string[] =>
+      lintHandoff(`Goal: tell each guest where to park.\n${line}`).map((finding) => finding.message).filter((message) => message.startsWith('"'));
+    assert.deepEqual(phrases("How you know the list is complete: it has 24 rows."), []);
+    assert.equal(phrases("Use the list that you know.").length, 1);
   });
 
   it("does not take words inside other words for a problem", () => {

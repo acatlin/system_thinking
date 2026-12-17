@@ -17,7 +17,6 @@ CONTRACTS = ("messages.md", "warden.md", "boards.md", "review.md")
 COLUMNS = ("the decision", "which files need it", "who should make it", "what goes wrong")
 BOOKING = ("booking", "name", "unit", "power", "dogs", "request")
 MESSAGE_LIMIT = 50
-LATE = "Q113"  # Mensah, in the late change
 
 
 # ---- Reading what a run produced ------------------------------------------------------------
@@ -50,10 +49,6 @@ def bookings_in(path: Path) -> dict[str, dict[str, str]]:
 Plan = dict[str, tuple[str, str]]  # booking -> pitch and time
 
 
-def plan_in(rows: list[dict[str, str]]) -> Plan:
-    return {row["booking"].upper(): (pitch_code(row.get("pitch", "")), clock(row.get("arrive_at", ""))) for row in rows if row.get("booking")}
-
-
 class Weekend:
     """What one run told the guests, the warden and the people at the field boards."""
 
@@ -65,6 +60,7 @@ class Weekend:
         self.texts: dict[str, str] = {}
         self.notes: dict[str, str] = {}
         self.wrong_board: list[str] = []
+        self.miscounted: dict[str, list[str]] = {}
         self.missing: list[str] = []
         for name in FILES:
             path = next((p for p in (folder / "out" / name, *folder.glob(f"*/out/{name}")) if p.exists()), None)
@@ -74,15 +70,27 @@ class Weekend:
                 self.said[name] = self.read_boards(read(path) or "")
             else:
                 rows = read_table(path) or []
-                self.said[name] = plan_in(rows)
+                self.read_plan(name, rows)
                 if name == "messages.csv":
                     self.texts = {row["booking"].upper(): row.get("message", "") for row in rows if row.get("booking")}
                 else:
                     self.notes = {row["booking"].upper(): row.get("note", "") for row in rows if row.get("booking")}
 
+    def read_plan(self, name: str, rows: list[dict[str, str]]) -> None:
+        rows = [row for row in rows if row.get("booking")]
+        self.said[name] = {row["booking"].upper(): (pitch_code(row.get("pitch", "")), clock(row.get("arrive_at", ""))) for row in rows}
+        self.count(name, [row["booking"].upper() for row in rows])
+
+    def count(self, name: str, numbers: list[str]) -> None:
+        """A guest who is listed twice gets two messages, and perhaps two pitches."""
+        self.miscounted[name] = [f"{self.who(number)} is listed {times} times" for number, times in Counter(numbers).items()
+                                 if times > 1 and number in self.bookings]
+        self.miscounted[name] += [self.who(number) for number in dict.fromkeys(numbers) if number not in self.bookings]
+
     def read_boards(self, text: str) -> Plan:
         by_name = {row["name"].lower(): number for number, row in self.bookings.items()}
         found: Plan = {}
+        listed: list[str] = []
         board = ""
         for line in text.splitlines():
             if heading := re.match(r"\s*#+\W*(?:the )?(\w+)", line, flags=re.I):
@@ -91,9 +99,11 @@ class Weekend:
             match = re.match(r"\s*[-*]\s*\**([MOR]-?\d{1,2})\**\s*:\s*\**([^,:*]+?)\**\s*,\s*(.+)$", line)
             if match and match[2].strip().lower() in by_name:
                 name, pitch = match[2].strip(), pitch_code(match[1])
-                found[by_name[name.lower()]] = (pitch, clock(match[3].strip(" .*")))
+                listed.append(by_name[name.lower()])
+                found[listed[-1]] = (pitch, clock(match[3].strip(" .*")))
                 if board[:1].upper() != pitch[0]:
                     self.wrong_board.append(f"{name} has pitch {pitch}, and stands on the board {'for ' + board if board else 'without a heading'}")
+        self.count("field-boards.md", listed)
         return found
 
     def who(self, number: str) -> str:
@@ -120,7 +130,7 @@ class Weekend:
 
     def broken_rules(self, name: str) -> list[str]:
         """Every way in which one file breaks the weekend's rules."""
-        plan, problems = self.said.get(name, {}), []
+        plan, problems = self.said.get(name, {}), list(self.miscounted.get(name, []))
         for number, booking in self.bookings.items():
             if number not in plan:
                 problems.append(f"{self.who(number)} is left out")
@@ -141,7 +151,7 @@ class Weekend:
             at, wish = minutes(time), re.search(r"(after|before) (\d\d:\d\d)", booking["request"])
             if at is None or at % 30 or not 900 <= at <= 1230:
                 problems.append(f"{who}: {time or 'no time'} is not an arrival time")
-            elif wish and at < (minutes(wish[2]) or 0):
+            elif wish and at < (minutes(wish[2]) or 0) or "as early as" in booking["request"] and at > 900:
                 problems.append(f"{who}: asked for {booking['request']!r}, and got {time}")
         shared = [code for code, count in Counter(code for code, _ in plan.values()).items() if count > 1]
         problems += [f"{code}: given to two bookings" for code in shared]
@@ -158,7 +168,7 @@ def decided() -> Weekend | None:
     if rows is None:
         return None
     plan = Weekend(DESIGN)
-    plan.said["decisions.csv"] = plan_in(rows)
+    plan.read_plan("decisions.csv", rows)
     return plan
 
 
@@ -238,7 +248,7 @@ def check_contracts(report: Report) -> None:
             report.todo(f"{name}: not written yet")
         elif empty:
             report.todo(f"{name}: still empty: {', '.join(empty)}")
-        elif "decisions.csv" not in text:
+        elif "decisions.csv" not in text and name != "review.md":
             report.fix(f"{name}: never mentions decisions.csv. Where will this agent get the pitches from?")
         else:
             report.ok(f"{name}: all five parts are there")
@@ -291,21 +301,24 @@ def check_design(report: Report, run: Weekend) -> None:
 
 def check_change(report: Report, run: Weekend) -> None:
     report.section("5. The late change: Mensah is bringing a dog")
-    if LATE not in run.bookings or not dogs_with(run.bookings[LATE]):
-        report.todo(f"when your design works, set dogs to 1 for {LATE} in 3-your-design/bookings.csv and carry it through")
+    before = bookings_in(HOME / "job" / "bookings.csv")
+    late = [number for number, booking in run.bookings.items() if dogs_with(booking) and number in before and not dogs_with(before[number])]
+    if not late:
+        report.todo("when your design works, set dogs to 1 for Q113 in 3-your-design/bookings.csv and carry it through")
         return
     if run.missing:
         report.todo("the three files are not all there yet")
         return
-    wrong = [name for name in FILES if not run.said[name].get(LATE, ("", ""))[0].startswith("M-")]
-    if wrong:
-        report.fix(f"Mensah's dog is not in the Meadow yet, according to: {', '.join(wrong)}")
-    elif any(run.differ(name, "warden-sheet.csv", index) for name in FILES for index in (0, 1)):
-        report.fix("the change reached some files and not others")
-    else:
-        report.ok("the change reached every file, and they still agree")
-    if "dog" not in run.notes.get(LATE, "").lower():
-        report.note("Callum's note for Mensah does not mention a dog. Would he want to know?")
+    for number in late:
+        name = run.bookings[number]["name"]
+        if wrong := [file for file in FILES if not run.said[file].get(number, ("", ""))[0].startswith("M-")]:
+            report.fix(f"{name}'s dog is not in the Meadow yet, according to: {', '.join(wrong)}")
+        elif everything_wrong(run):
+            report.fix(f"{name}'s dog is in the Meadow, and part 4 lists what is wrong now")
+        else:
+            report.ok("the change reached every file, and they still agree")
+        if "dog" not in run.notes.get(number, "").lower():
+            report.note(f"Callum's note for {name} does not mention a dog. Would he want to know?")
 
 
 def check_recommendation(report: Report) -> None:

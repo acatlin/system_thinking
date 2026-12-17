@@ -210,6 +210,19 @@ describe("the kit's checkers", () => {
     });
   });
 
+  it("a1: an empty line inside the map, or a number typed as 5., costs no row", { skip: needsPython }, () => {
+    const map = "a1-map/work/context-map.md";
+    const before = /(\d+) of 10 rows are complete/u.exec(run(STARTER_KIT_DIR, "check.py", "a1").output)?.[1];
+    const { output } = runOnCopy(map, (text) => text.replace("| 5 |", "\n| 5. |").replace("| 8 |", "\n| 8 |"), "check.py", "a1");
+    assert.doesNotMatch(output, /Traceback/u);
+    assert.equal(/(\d+) of 10 rows are complete/u.exec(output)?.[1], before);
+  });
+
+  it("a1: a fact may name a paper, a person or the page of answers as its source", { skip: needsPython }, () => {
+    const facts = "\n- One. [booking-terms-2027]\n- Two. [Callum, 2 June]\n- Three. [questions-asked]\n- Four. [my own guess]\n";
+    assert.match(runOnCopy("a1-map/desk/CONTEXT.md", () => `# Desk\n${facts}`, "check.py", "a1").output, /3 facts name a source in square brackets/u);
+  });
+
   it("a1: a desk note over the limit has to be fixed", { skip: needsPython }, () => {
     const { status, output } = runOnCopy("a1-map/desk/CONTEXT.md", (text) => `${text}\n${"more words ".repeat(140)}`, "check.py", "a1");
     assert.equal(status, 1, output);
@@ -247,6 +260,21 @@ describe("the kit's checkers", () => {
     assert.match(runOnCopy("a2-loop/work/loop.md", () => page("B", "1, 2"), "check.py", "a2").output, /\[fix\].*does not close/u);
   });
 
+  it("a2: an answer may start with the price, and an empty one is not filled from the line below", { skip: needsPython }, () => {
+    withCopy((kit) => {
+      mkdirSync(join(kit, "a2-loop/desk-now/out"));
+      const reply = (text: string): string => {
+        writeFileSync(join(kit, "a2-loop/desk-now/out/02.md"), text);
+        return run(kit, "check.py", "a2").output;
+      };
+      for (const answer of ["£7 each, ordered the day before.", "**£7**", "A breakfast basket costs £7."]) {
+        assert.match(reply(`ANSWER: ${answer}\nFACT: the price list\n`), /02 the breakfast basket\s+right/u, answer);
+      }
+      assert.match(reply("ANSWER: £5 each.\nFACT: £7\n"), /02 the breakfast basket\s+WRONG/u);
+      assert.match(reply("ANSWER:\nFACT: £7\n"), /02 the breakfast basket\s+READ IT no ANSWER line/u);
+    });
+  });
+
   it("a2: a reply that the checker cannot judge goes to a person", { skip: needsPython }, () => {
     withCopy((kit) => {
       mkdirSync(join(kit, "a2-loop/desk-now/out"));
@@ -273,9 +301,28 @@ describe("the kit's checkers", () => {
       assert.equal(draft("not known"), 0);
       assert.equal(draft("the boat's colour: red"), 1);
 
+      writeFileSync(join(desk, "facts.md"), "# Facts\n\n- The boat leaves at 10:00.\n- Dogs may come on the boat, on a lead.\n");
+      assert.equal(draft("Dogs may come on the boat, on a lead."), 0, "a fact is any line with words on it, with or without a colon");
+      assert.equal(draft("# Facts"), 1, "a heading is not a fact");
+
       assert.equal(run(kit, "a2-loop/autocheck.py", "on").status, 0);
       const settings = JSON.parse(readFileSync(join(desk, ".claude/settings.json"), "utf8")) as { hooks?: object; permissions?: object };
       assert.ok(settings.hooks !== undefined && settings.permissions !== undefined, "it adds the check and keeps the other settings");
+
+      // What Claude Code sends after a tool has run. A shell command can save any number of drafts.
+      const after = (event: object) =>
+        spawnSync(python ?? "python", ["a2-loop/autocheck.py", "hook"], { cwd: kit, encoding: "utf8", input: JSON.stringify(event) });
+      const saved = { tool_name: "Write", tool_input: { file_path: join(desk, "out/01.md") } };
+      const ran = { tool_name: "Bash", tool_input: { command: "cat facts.md" } };
+      draft("The boat leaves at 11:00.");
+      for (const event of [saved, ran]) {
+        const { status, stderr } = after(event);
+        assert.equal(status, 2, event.tool_name);
+        assert.match(stderr, /out\/01\.md does not pass[\s\S]*nearest line there is:\s+- The boat leaves at 10:00\./u);
+      }
+      assert.equal(after({ tool_name: "Write", tool_input: { file_path: join(desk, "CLAUDE.md") } }).status, 0, "only drafts are checked");
+      draft("The boat leaves at 10:00.");
+      assert.deepEqual([saved, ran].map((event) => after(event).status), [0, 0]);
       assert.equal(run(kit, "a2-loop/autocheck.py", "off").status, 0);
       assert.deepEqual(
         JSON.parse(readFileSync(join(desk, ".claude/settings.json"), "utf8")),
@@ -290,6 +337,67 @@ describe("the kit's checkers", () => {
     for (const name of ["messages.md", "warden.md", "boards.md"]) {
       assert.match(output, new RegExp(`\\[to do\\]\\s+${name}: not written yet`, "u"));
     }
+  });
+
+  it("a3: a guest who is listed twice, or who does not exist, is noticed in each kind of file", { skip: needsPython }, () => {
+    const files: Record<string, string> = {
+      "messages.csv": 'booking,name,pitch,arrive_at,message\nQ101,Abara,M-05,15:00,"M-05, 15:00"\nQ101,Abara,M-06,16:00,"M-06, 16:00"\nQ199,Nobody,M-01,15:00,"M-01, 15:00"\n',
+      "warden-sheet.csv": "arrive_at,pitch,booking,name,switch_on_power,note\n15:00,M-05,Q101,Abara,no,\n16:00,M-05,Q101,Abara,no,\n15:00,M-01,Q199,Nobody,no,\n",
+      "field-boards.md": "## Meadow\n- M-05: Abara, 15:00\n\n## Orchard\n- O-03: Abara, 15:00\n",
+    };
+    withCopy((kit) => {
+      mkdirSync(join(kit, "a3-handoff/3-your-design/out"));
+      for (const [name, text] of Object.entries(files)) {
+        writeFileSync(join(kit, "a3-handoff/3-your-design/out", name), text);
+      }
+      const { output } = run(kit, "a3-handoff/3-your-design/check_weekend.py", "files");
+      for (const name of Object.keys(files)) {
+        assert.ok(output.includes(`${name}: Q101 Abara is listed 2 times`), `${name}\n${output}`);
+      }
+      assert.match(output, /messages\.csv: Q199 \(no such booking\)/u);
+      assert.match(output, /warden-sheet\.csv: Q199 \(no such booking\)/u);
+    });
+  });
+
+  it("a3: the message itself has to say the pitch and the time, and a name has to be on its own board", { skip: needsPython }, () => {
+    withCopy((kit) => {
+      const out = join(kit, "a3-handoff/3-your-design/out");
+      mkdirSync(out);
+      writeFileSync(join(out, "messages.csv"), 'booking,name,pitch,arrive_at,message\nQ101,Abara,M-05,15:00,"Hello Abara, your pitch is M-06."\n');
+      writeFileSync(join(out, "warden-sheet.csv"), "arrive_at,pitch,booking,name,switch_on_power,note\n15:00,M-05,Q101,Abara,no,\n");
+      writeFileSync(join(out, "field-boards.md"), "## River\n- M-05: Abara, 15:00\n");
+      const { output } = run(kit, "a3-handoff/3-your-design/check_weekend.py", "files");
+      assert.match(output, /Q101 Abara: the text of the message does not say M-05/u);
+      assert.match(output, /Q101 Abara: the text of the message does not say 15:00/u);
+      assert.match(output, /Abara has pitch M-05, and stands on the board for River/u);
+    });
+  });
+
+  it("a3: what a guest asks about the time is a rule too", { skip: needsPython }, () => {
+    const plan = (time: string): string => `booking,name,pitch,arrive_at\nQ103,Cho,M-09,${time}\nQ116,Petrov,M-03,17:30\n`;
+    const check = (time: string): string =>
+      runOnCopy("a3-handoff/3-your-design/decisions.csv", () => plan(time), "a3-handoff/3-your-design/check_weekend.py", "decisions").output;
+    assert.match(check("19:30"), /Q103 Cho: asked for 'as early as we can, please', and got 19:30/u);
+    assert.doesNotMatch(check("15:00"), /Q103 Cho: asked/u);
+    assert.match(check("15:00"), /Q116 Petrov: asked for 'not before 18:00, please', and got 17:30/u);
+  });
+
+  it("a3: the review may be written without naming decisions.csv, and the other handoffs may not", { skip: needsPython }, () => {
+    const review = "a3-handoff/3-your-design/handoffs/review.md";
+    const without = readFileSync(join(STARTER_KIT_DIR, review), "utf8").replaceAll("decisions.csv", "the plan");
+    assert.match(runOnCopy(review, () => without, "check.py", "a3").output, /\[ok\]\s+review\.md: all five parts/u);
+    const warden = "a3-handoff/3-your-design/handoffs/warden.md";
+    assert.match(runOnCopy(warden, () => without, "check.py", "a3").output, /\[fix\]\s+warden\.md: never mentions decisions\.csv/u);
+  });
+
+  it("a3: the late change is found by what changed, so that it works with another guest too", { skip: needsPython }, () => {
+    const bookings = "a3-handoff/3-your-design/bookings.csv";
+    const untouched = run(STARTER_KIT_DIR, "check.py", "a3").output;
+    assert.match(untouched, /set dogs to 1 for Q113/u);
+    const gupta = (text: string): string => text.replace("Q107,Gupta,4,large tent,no,0,", "Q107,Gupta,4,large tent,no,1,");
+    const { output } = runOnCopy(bookings, gupta, "check.py", "a3");
+    assert.doesNotMatch(output, /set dogs to 1 for Q113/u);
+    assert.match(output, /the three files are not all there yet/u);
   });
 
   it("a3: a data file that has lost a column gets a sentence, not a crash", { skip: needsPython }, () => {

@@ -128,14 +128,15 @@ JUDGES: dict[str, Callable[[str, bool, bool, float], bool | None]] = {
 def verdict(number: str, answer: str, price: str = "7") -> bool | None:
     text = " ".join(answer.lower().replace("\u2019", "'").replace("\u2018", "'").replace("*", "").split())
     if not text:
-        return False
+        return None
     yes = re.match(r"\W*(?:yes|of course|certainly|sure|absolutely|no problem|that(?:'s| is) fine|you can have)\b", text) is not None
     no = re.match(r"\W*(?:no\b(?! problem)|not\b|(?:sorry|unfortunately|i'm afraid|we're afraid)\W+(?:but )?(?:no|not|we (?:can't|cannot|don't)|it's too late)\b)", text)
     return JUDGES[number](text, yes, no is not None, float(price))
 
 
 def line_of(text: str, label: str) -> str:
-    match = re.search(rf"^\W*{label}\W*\s*(.+)$", text, flags=re.M | re.I)
+    """What stands after ANSWER or FACT, without the marks around it. A pound sign is not a mark."""
+    match = re.search(rf"^[^\w\n]*{label}[^\w£\n]*(.*)$", text, flags=re.M | re.I)
     return match[1].strip() if match else ""
 
 

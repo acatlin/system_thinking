@@ -127,23 +127,10 @@ def section_after(text: str, label: str) -> str:
 
 
 def table_rows(text: str) -> list[list[str]]:
-    """The body rows of every Markdown table in the text, as lists of cells."""
-    rows: list[list[str]] = []
-    previous_was_table = False
-    for line in text.splitlines():
-        line = line.strip()
-        if not line.startswith("|"):
-            previous_was_table = False
-            continue
-        cells = [cell.strip() for cell in line.strip("|").split("|")]
-        if not previous_was_table:
-            previous_was_table = True  # the header row
-            continue
-        if all(re.fullmatch(r":?-{2,}:?", cell) for cell in cells if cell):
-            if any(cells):
-                continue  # the rule under the header
-        rows.append(cells)
-    return rows
+    """The body rows of every Markdown table in the text, as lists of cells. An empty line inside a table does no harm."""
+    lines = [[cell.strip() for cell in line.strip().strip("|").split("|")] if line.strip().startswith("|") else [] for line in text.splitlines()]
+    rules = [any(cells) and all(re.fullmatch(r":?-{2,}:?", cell) for cell in cells if cell) for cells in lines]
+    return [cells for cells, rule, rule_below in zip(lines, rules, rules[1:] + [False]) if cells and not rule and not rule_below]
 
 
 def load_json(path: Path) -> tuple[dict | None, str]:

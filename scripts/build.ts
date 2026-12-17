@@ -28,7 +28,9 @@ async function bundleScripts(): Promise<void> {
     outfile: join(ROOT, "assets", "js", "course.js"),
     bundle: true,
     format: "iife",
-    target: ["es2020"],
+    // Old tablets count too. A pattern that Safari 15 cannot read would stop the whole script there.
+    target: ["es2020", "safari15"],
+    logOverride: { "unsupported-regexp": "error" },
     minify: false,
     legalComments: "none",
     banner: { js: "/* Built from src/*.ts by scripts/build.ts. Do not edit by hand. */" },

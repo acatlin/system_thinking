@@ -87,6 +87,16 @@ describe("every page", () => {
     });
   }
 
+  it("never explains a quiz by the place of an option, because the options are shuffled", () => {
+    const place = /\b(?:the )?(?:first|second|third|fourth|last)(?: (?:one|two|three|option|answer|choice))?,? (?:and|or|is|are|was|were)\b|\bthe other (?:two|three)\b/iu;
+    assert.match("The second and the fourth are numbers.", place);
+    for (const page of pages) {
+      for (const { id, why } of quizzesOf(page.document).flatMap((quiz) => quiz.questions)) {
+        assert.doesNotMatch(why, place, `${page.name}: ${id}`);
+      }
+    }
+  });
+
   it("uses each quiz id and question id only once across the site", () => {
     const quizIds = new Map<string, string>();
     const questionIds = new Map<string, string>();

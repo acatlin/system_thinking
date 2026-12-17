@@ -4,6 +4,7 @@
  * that is still readable with JavaScript turned off.
  */
 import { readProgress, type KeyValueStore } from "./quiz-core.ts";
+import { afterFieldsAreRestored } from "./restored.ts";
 
 /**
  * Think first, then reveal. A `.reveal` block holds an optional `<textarea>`,
@@ -66,6 +67,7 @@ export function mountReveals(doc: Document, store?: KeyValueStore): void {
     });
 
     refresh();
+    afterFieldsAreRestored(doc, refresh);
   }
 }
 

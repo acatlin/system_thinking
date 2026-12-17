@@ -89,6 +89,24 @@ describe("the bike shop model", () => {
     assert.ok(promise.end.waiting > outcome("tell").end.waiting);
   });
 
+  it("an honest promise needs a new day for the customers who are already waiting, too", () => {
+    const days = simulate("promise", { ...GUESSES, newDayForAll: false });
+    const { growing, lowest, end } = outcomeOf(days);
+    assert.equal(growing, true);
+    assert.ok(lowest.day <= SHOP.busyFrom && end.waiting > (days[SHOP.busyTo - 1]?.waiting ?? 0) - 5, "it grows again after the busy fortnight");
+    assert.match(changeById("promise").assumes, new RegExp(`the ${SHOP.waitingAtStart} customers who are already waiting get a new day too`, "u"));
+  });
+
+  it("does not count customers who were turned away as bikes in the shop", () => {
+    const days = simulate("nothing");
+    const wanted = (day: number): number => (day >= SHOP.busyFrom && day <= SHOP.busyTo ? SHOP.newPerBusyDay : SHOP.newPerDay);
+    const taken = days.map((day, index) => wanted(day.day) - (day.turnedAway - (days[index - 1]?.turnedAway ?? 0)));
+    for (const day of [48, 60, 100]) {
+      const inTime = taken.slice(day - 1 - SHOP.promiseDays, day - 1).reduce((sum, count) => sum + count, 0);
+      assert.ok(Math.abs((days[day - 2]?.waiting ?? 0) - inTime - (days[day - 1]?.late ?? 0)) < 1e-9, `day ${day}`);
+    }
+  });
+
   it("a status page that costs nothing to keep up still fills the shop", () => {
     const { fullOn } = outcomeOf(simulate("page", { ...GUESSES, pageMinutes: 0 }));
     assert.ok(fullOn !== undefined && fullOn <= SHOP.busyTo, `full on day ${fullOn}`);
@@ -149,6 +167,7 @@ describe("what the loop page says about the shop", () => {
     const grown = Math.round((days[39]?.waiting ?? 0) - SHOP.waitingAtStart);
     assert.match(text, new RegExp(`After eight weeks there are ${grown} more bikes on the floor, and not ${steady}`, "u"));
     assert.equal((outcome("faster").fullOn ?? 0) - (outcome("nothing").fullOn ?? 0), 2, "the page says that faster calls buy two days");
+    assert.match(text, new RegExp(`the ${SHOP.waitingAtStart} customers who are already waiting get a new day too`, "u"));
   });
 });
 
@@ -194,6 +213,18 @@ describe("the bike shop on the page", () => {
     slider.dispatchEvent(new view.Event("input"));
     assert.match(section.querySelector(".sim-reading")?.textContent ?? "", /^Week 2: \d+ bikes waiting/u);
     assert.equal(slider.getAttribute("aria-valuetext"), section.querySelector(".sim-reading")?.textContent);
+  });
+
+  it("catches up with choices that the browser puts back when the reader returns", () => {
+    const { section, view } = setUp();
+    const page = section.querySelector<HTMLInputElement>('input[value="page"]');
+    const slider = section.querySelector<HTMLInputElement>('input[type="range"]');
+    assert.ok(page && slider);
+    page.checked = true; // no event: browsers do this silently
+    slider.value = "20";
+    view.dispatchEvent(new view.Event("pageshow"));
+    assert.match(section.querySelector(".sim-result")?.textContent ?? "", /^Build the status page\./u);
+    assert.match(section.querySelector(".sim-reading")?.textContent ?? "", /^Week 4:/u);
   });
 
   it("compares with no change only when there is something to compare", () => {

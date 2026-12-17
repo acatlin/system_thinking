@@ -8,7 +8,7 @@ What it checks: the FACT line of a draft must be a line of desk-next/facts.md, w
 If it is not, the agent is told at once, in the same session, before anybody sends the draft.
 When no line answers the guest, "FACT: not known" passes too, so that the agent never has to make a fact up.
 
-It works with Claude Code, which can run a command after each file it writes (a "hook").
+It works with Claude Code, which can run a script each time the agent has saved a file or run a command (a "hook").
 With another agent, add this sentence to your request instead:
 "After saving each file, run python ../autocheck.py file out/01.md (with the right number) and fix what it reports."
 """
@@ -21,9 +21,15 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE.parents[1]))
+
+from checks.report import prepare_output, read  # noqa: E402
+
 DESK = HERE.parent / "desk-next"
 FACTS = DESK / "facts.md"
 SETTINGS = DESK / ".claude" / "settings.json"
+SHELLS = ("Bash", "PowerShell")
 BAD_DRAFT = "ANSWER: A breakfast basket costs £6.\nFACT: A breakfast basket costs £6.\n\nHello ..."
 
 
@@ -35,17 +41,16 @@ def tidy(line: str) -> str:
 
 
 def facts() -> list[str]:
-    if not FACTS.exists():
-        return []
-    lines = FACTS.read_text(encoding="utf-8-sig", errors="replace").splitlines()
-    return [line.strip() for line in lines if re.match(r"\s*(?:[-*]\s+)?[^#\s*].*:\s*\S", line)]
+    """Every line of facts.md with words on it, except the headings."""
+    lines = (read(FACTS) or "").splitlines()
+    return [line.strip() for line in lines if re.search(r"\w", line) and not line.lstrip().startswith(("#", "```", "<!--"))]
 
 
 def problem_with(draft: str, name: str) -> str:
     """Why a draft fails the check, or an empty string if it passes."""
     known = facts()
     if not known:
-        return "AUTOMATIC CHECK: desk-next/facts.md is missing or has no lines such as '- dogs: Meadow field only'."
+        return "AUTOMATIC CHECK: desk-next/facts.md is missing or empty. It needs one fact on each line, such as '- dogs: Meadow field only'."
     otherwise = 'If no line there answers the guest, write "FACT: not known", and an ANSWER that says a person will reply.'
     match = re.search(r"^\**FACT:?\**:?[ \t]*(\S.*)$", draft, flags=re.M | re.I)
     if not match:
@@ -65,31 +70,33 @@ def problem_with(draft: str, name: str) -> str:
 
 
 def hook() -> int:
-    """Called by Claude Code after a file is written. Exit code 2 shows the message to the agent."""
+    """Called by Claude Code after the agent has saved a file or run a command. Exit code 2 shows the message to the agent."""
     try:
         event = json.load(sys.stdin)
-        path = Path(event["tool_input"]["file_path"])
+        if event["tool_name"] in SHELLS:
+            drafts = sorted((DESK / "out").glob("*.md"))  # one command can save any number of them
+        else:
+            drafts = [Path(event["tool_input"]["file_path"])]
     except (KeyError, TypeError, ValueError):
         return 0
-    if path.parent.name != "out" or path.suffix != ".md" or not path.exists():
-        return 0
-    message = problem_with(path.read_text(encoding="utf-8-sig", errors="replace"), f"out/{path.name}")
-    if message:
-        print(message, file=sys.stderr)
+    drafts = [path for path in drafts if path.parent.name == "out" and path.suffix == ".md" and path.exists()]
+    problems = [problem for path in drafts if (problem := problem_with(read(path) or "", f"out/{path.name}"))]
+    if problems:
+        print("\n\n".join(problems), file=sys.stderr)
         return 2
     return 0
 
 
 def switch(on: bool) -> int:
     try:
-        settings = json.loads(SETTINGS.read_text(encoding="utf-8-sig")) if SETTINGS.exists() else {}
+        settings = json.loads(read(SETTINGS) or "{}")
     except json.JSONDecodeError:
         print("desk-next/.claude/settings.json is damaged. Copy it again from the kit, and then try once more.")
         return 1
     settings.pop("hooks", None)
     if on:
         command = {"type": "command", "command": sys.executable, "args": ["-X", "utf8", str(HERE), "hook"]}
-        settings["hooks"] = {"PostToolUse": [{"matcher": "Write|Edit", "hooks": [command]}]}
+        settings["hooks"] = {"PostToolUse": [{"matcher": "|".join(("Write", "Edit", *SHELLS)), "hooks": [command]}]}
     SETTINGS.parent.mkdir(parents=True, exist_ok=True)
     SETTINGS.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
     print(f"The automatic check is {'ON' if on else 'OFF'} in desk-next. Start a new agent session there to use it.")
@@ -99,11 +106,7 @@ def switch(on: bool) -> int:
 
 
 def main() -> int:
-    for stream in (sys.stdout, sys.stderr):
-        try:
-            stream.reconfigure(errors="replace", **({} if stream.isatty() else {"encoding": "utf-8"}))
-        except (AttributeError, ValueError):
-            pass
+    prepare_output()
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "hook":
         return hook()
@@ -118,7 +121,7 @@ def main() -> int:
         return 0
     if command == "file" and len(sys.argv) > 2:
         path = DESK / sys.argv[2] if not Path(sys.argv[2]).exists() else Path(sys.argv[2])
-        message = problem_with(path.read_text(encoding="utf-8-sig", errors="replace"), path.name) if path.exists() else f"{path} is not there."
+        message = problem_with(read(path) or "", path.name) if path.exists() else f"{path} is not there."
         print(message or f"AUTOMATIC CHECK: {path.name} passes.")
         return 1 if message else 0
     print(__doc__)

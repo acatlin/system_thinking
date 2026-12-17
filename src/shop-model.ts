@@ -103,7 +103,7 @@ export const CHANGES: readonly Change[] = [
     id: "promise",
     name: "Promise a day that the plan can keep",
     rung: "rules",
-    assumes: "The shop promises eight days and not three. The work stays the same. The model leaves out customers who will not wait eight days.",
+    assumes: "The shop promises eight days and not three, and the 58 customers who are already waiting get a new day too. The work stays the same. The model leaves out customers who will not wait eight days.",
     why: "A bike is late only when it breaks a promise. A promise that the shop can keep makes fewer late bikes, and so fewer calls.",
   },
 ];
@@ -116,46 +116,50 @@ export function changeById(id: string): Change {
   return found;
 }
 
-/** Two guesses that the results lean on, so that the tests can try other values. */
+/** The guesses that the results lean on most, so that the tests can try other values. */
 export interface Guesses {
   /** Share of the customers who are told, and who phone all the same. */
   readonly stillPhone: number;
   /** Minutes that the mechanics spend on each bike to keep the status page true. */
   readonly pageMinutes: number;
+  /** When the promise changes: do the customers who are already waiting get a new day too? */
+  readonly newDayForAll: boolean;
 }
 
-export const GUESSES: Guesses = { stillPhone: 0.1, pageMinutes: 4 };
+export const GUESSES: Guesses = { stillPhone: 0.1, pageMinutes: 4, newDayForAll: true };
 
-export function simulate(id: ChangeId, { stillPhone, pageMinutes }: Guesses = GUESSES): ShopDay[] {
+export function simulate(id: ChangeId, { stillPhone, pageMinutes, newDayForAll }: Guesses = GUESSES): ShopDay[] {
   const minutesPerCall = id === "faster" ? 7 : SHOP.minutesPerCall;
   const promiseDays = id === "promise" ? 8 : SHOP.promiseDays;
+  const oldPromiseDays = newDayForAll ? promiseDays : SHOP.promiseDays;
   const updateMinutesPerBike = id === "page" ? pageMinutes : 0;
   const share = id === "tell" ? stillPhone : 1;
   const callsPerReadyBike = id === "page" ? 0 : SHOP.callsPerReadyBike * share;
   const callsPerLateBike = SHOP.callsPerLateBike * share;
 
   const days: ShopDay[] = [];
-  const arrivals: number[] = new Array<number>(promiseDays).fill(SHOP.newPerDay);
+  const arrivals: number[] = [];
   let waiting: number = SHOP.waitingAtStart;
+  let old: number = SHOP.waitingAtStart; // the bikes that were there before day 1; they are finished first
   let finished = 8.2; // what the mechanics managed each day in the week before
   let turnedAway = 0;
 
   for (let day = 1; day <= SHOP.days; day += 1) {
-    const recent = arrivals.slice(-promiseDays).reduce((sum, count) => sum + count, 0);
-    const late = Math.max(0, waiting - recent);
+    const oldInTime = SHOP.newPerDay * Math.max(0, oldPromiseDays - (day - 1));
+    const newInTime = arrivals.slice(-promiseDays).reduce((sum, count) => sum + count, 0);
+    const late = Math.max(0, old - oldInTime) + Math.max(0, waiting - old - newInTime);
     const calls = SHOP.otherCalls + callsPerReadyBike * finished + callsPerLateBike * late;
     const extraMinutes = id === "mechanic" && day <= 10 ? SHOP.benchMinutes / 2 : 0;
     const bench = SHOP.benchMinutes + extraMinutes - calls * minutesPerCall - updateMinutesPerBike * finished;
 
-    const incoming = day >= SHOP.busyFrom && day <= SHOP.busyTo ? SHOP.newPerBusyDay : SHOP.newPerDay;
+    const wanted = day >= SHOP.busyFrom && day <= SHOP.busyTo ? SHOP.newPerBusyDay : SHOP.newPerDay;
+    const incoming = Math.min(wanted, SHOP.room - waiting);
     arrivals.push(incoming);
+    turnedAway += wanted - incoming;
     waiting += incoming;
-    if (waiting > SHOP.room) {
-      turnedAway += waiting - SHOP.room;
-      waiting = SHOP.room;
-    }
     finished = Math.min(waiting, Math.max(0, bench / SHOP.minutesPerRepair));
     waiting -= finished;
+    old = Math.max(0, old - finished);
     days.push({ day, waiting, late, calls, finished, turnedAway });
   }
   return days;

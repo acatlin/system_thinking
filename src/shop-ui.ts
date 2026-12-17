@@ -5,6 +5,7 @@
  * day, by mouse, touch or keyboard, and a table holds the same numbers. Without JavaScript the
  * page shows a plain table of results instead.
  */
+import { afterFieldsAreRestored } from "./restored.ts";
 import { CHANGES, SHOP, changeById, simulate, sumUp, weekOf, type ChangeId, type ShopDay } from "./shop-model.ts";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -214,6 +215,7 @@ export function mountShop(section: HTMLElement): void {
     drawDay();
   };
 
+  const inputs: HTMLInputElement[] = [];
   for (const change of CHANGES) {
     const label = doc.createElement("label");
     const input = doc.createElement("input");
@@ -221,6 +223,7 @@ export function mountShop(section: HTMLElement): void {
     input.name = "sim-change";
     input.value = change.id;
     input.checked = change.id === current;
+    inputs.push(input);
     input.addEventListener("change", () => {
       current = change.id;
       drawAll();
@@ -250,6 +253,11 @@ export function mountShop(section: HTMLElement): void {
   section.querySelector(".sim-fallback")?.remove();
   section.append(choices, title, key, holder, sliderLabel, reading, result, details);
   drawAll();
+  afterFieldsAreRestored(doc, () => {
+    current = CHANGES[inputs.findIndex((input) => input.checked)]?.id ?? current;
+    day = Number(slider.value);
+    drawAll();
+  });
 
   const view = doc.defaultView;
   if (view !== null && "ResizeObserver" in view) {

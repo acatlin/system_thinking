@@ -2,6 +2,7 @@
  * Turns a `<section class="quiz">` that carries its questions as JSON into an
  * interactive retrieval-practice quiz with immediate feedback.
  */
+import { announced } from "./announce.ts";
 import {
   createRng,
   parseQuiz,
@@ -60,7 +61,6 @@ export function mountQuiz(root: HTMLElement, options: MountOptions = {}): void {
     const firstAttempts: (boolean | undefined)[] = data.questions.map(() => undefined);
 
     const summary = el(doc, "div", "quiz-summary");
-    summary.setAttribute("role", "status");
     summary.hidden = true;
 
     const finishIfDone = (): void => {
@@ -102,7 +102,7 @@ export function mountQuiz(root: HTMLElement, options: MountOptions = {}): void {
       }));
     });
 
-    body.append(summary);
+    body.append(announced(summary));
   };
 
   render();
@@ -125,7 +125,6 @@ function renderQuestion(
 
   const list = el(doc, "div", "quiz-options");
   const feedback = el(doc, "div", "quiz-feedback");
-  feedback.setAttribute("role", "status");
   feedback.hidden = true;
 
   const presented = presentOptions(question, rng);
@@ -168,7 +167,7 @@ function renderQuestion(
     list.append(button);
   });
 
-  fieldset.append(list, feedback);
+  fieldset.append(list, announced(feedback));
   return fieldset;
 }
 

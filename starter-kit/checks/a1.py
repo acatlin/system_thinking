@@ -171,8 +171,8 @@ def check_questions(report: Report) -> None:
 
 
 def sourced_facts(text: str) -> int:
-    """How many pairs of square brackets name a paper in the room, or a person."""
-    papers = {plain(path.stem) for path in (HOME / "room").glob("*.md")} - {"request"}
+    """How many pairs of square brackets name a paper in the room, the page with your answers, or a person."""
+    papers = {plain(path.stem) for path in (HOME / "room").glob("*.md")} - {"request"} | {"questions asked"}
     found = 0
     for source in re.findall(r"\[([^\]]+)\]", text):
         name = plain(source)

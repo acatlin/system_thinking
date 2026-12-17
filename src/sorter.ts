@@ -5,6 +5,8 @@
  * `.sorter-fallback` that readers see when there is no JavaScript. Each item becomes a
  * group of radio buttons, so it works with a keyboard and with a screen reader.
  */
+import { announced } from "./announce.ts";
+import { afterFieldsAreRestored } from "./restored.ts";
 
 export interface SorterItem {
   readonly text: string;
@@ -68,46 +70,83 @@ export function mountSorter(section: HTMLElement): void {
   score.className = "sorter-score";
   score.setAttribute("role", "status");
 
-  data.items.forEach((item, index) => {
+  const judges = data.items.map((item, index) => {
     const row = doc.createElement("li");
     const group = doc.createElement("fieldset");
     const legend = doc.createElement("legend");
     legend.textContent = item.text;
-    group.append(legend);
-
-    const reason = doc.createElement("p");
-    reason.className = "sorter-why";
-    reason.hidden = true;
-
     const choices = doc.createElement("div");
     choices.className = "sorter-choices";
-    for (const option of data.options) {
+    const inputs = data.options.map((option) => {
       const label = doc.createElement("label");
       const input = doc.createElement("input");
       input.type = "radio";
       input.name = `${data.id}-${index}`;
       input.value = option.id;
-      input.addEventListener("change", () => {
-        given.set(index, option.id);
-        const good = option.id === item.answer;
-        row.dataset["state"] = good ? "right" : "other";
-        const name = data.options.find((candidate) => candidate.id === item.answer)?.label ?? "";
-        reason.textContent = good ? `Yes. ${item.why}` : `We would say: ${name}. ${item.why}`;
-        reason.hidden = false;
-        const right = data.items.filter((candidate, place) => given.get(place) === candidate.answer).length;
-        score.textContent = scoreLine(right, given.size, data.items.length);
-      });
       label.append(input, ` ${option.label}`);
       choices.append(label);
-    }
-    group.append(choices);
-    row.append(group, reason);
+      return input;
+    });
+    group.append(legend, choices);
+
+    const reason = doc.createElement("p");
+    reason.className = "sorter-why";
+    reason.hidden = true;
+    const say = (state: "right" | "other" | "waiting", text: string): void => {
+      row.dataset["state"] = state;
+      reason.textContent = text;
+      reason.hidden = false;
+    };
+
+    let byArrow = false;
+    let waiting = false;
+    const judge = (): void => {
+      const choice = inputs.find((input) => input.checked)?.value;
+      if (choice === undefined) {
+        return;
+      }
+      waiting = false;
+      given.set(index, choice);
+      const name = data.options.find((option) => option.id === item.answer)?.label ?? "";
+      const good = choice === item.answer;
+      say(good ? "right" : "other", good ? `Yes. ${item.why}` : `We would say: ${name}. ${item.why}`);
+      const right = data.items.filter((candidate, place) => given.get(place) === candidate.answer).length;
+      score.textContent = scoreLine(right, given.size, data.items.length);
+    };
+
+    // The arrow keys choose every group that they pass. Do not give the answer away on the way there.
+    group.addEventListener("keydown", (event) => {
+      byArrow = event.key.startsWith("Arrow");
+      if (waiting && (event.key === "Enter" || event.key === " ")) {
+        judge();
+      }
+    });
+    group.addEventListener("pointerdown", () => {
+      byArrow = false;
+    });
+    group.addEventListener("focusout", (event) => {
+      if (waiting && !group.contains(event.relatedTarget as Node | null)) {
+        judge();
+      }
+    });
+    group.addEventListener("change", () => {
+      if (byArrow) {
+        waiting = true;
+        say("waiting", "Press Enter to check this choice.");
+      } else {
+        judge();
+      }
+    });
+
+    row.append(group, announced(reason));
     list.append(row);
+    return judge;
   });
 
   score.textContent = scoreLine(0, 0, data.items.length);
   section.querySelector(".sorter-fallback")?.remove();
   section.append(list, score);
+  afterFieldsAreRestored(doc, () => judges.forEach((judge) => judge()));
 }
 
 export function mountAllSorters(doc: Document): void {
