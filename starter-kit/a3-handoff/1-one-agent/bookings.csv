@@ -1,0 +1,25 @@
+booking,name,people,unit,power,dogs,request
+Q101,Abara,4,large tent,no,0,
+Q102,Bellweather,2,campervan,yes,1,
+Q103,Cho,2,tent,no,0,"as early as we can, please"
+Q104,Dimitriou,5,caravan,yes,0,
+Q105,Ekberg,2,tent,no,2,
+Q106,Fenwick,3,tent,no,0,
+Q107,Gupta,4,large tent,no,0,
+Q108,Halloran,2,campervan,yes,0,"a step-free pitch, please"
+Q109,Iyer,2,tent,no,0,
+Q110,Jovanovic,4,caravan,yes,1,
+Q111,Kowal,1,tent,no,0,"after 19:00, I finish work late"
+Q112,Lindholm,2,campervan,yes,0,
+Q113,Mensah,4,large tent,no,0,
+Q114,Novak,2,tent,no,1,
+Q115,Okonkwo,3,tent,no,0,
+Q116,Petrov,2,campervan,yes,1,"not before 18:00, please"
+Q117,Quispe,2,tent,no,0,
+Q118,Rossi,4,large tent,no,0,
+Q119,Sato,2,tent,yes,0,
+Q120,Tremblay,5,caravan,yes,0,"after 19:00, we have a long drive"
+Q121,Usman,2,tent,no,1,"a step-free pitch, please"
+Q122,Varga,3,tent,no,0,
+Q123,Weller,2,campervan,yes,2,
+Q124,Yilmaz,2,tent,no,1,

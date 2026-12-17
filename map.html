@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Map the context · Systems Thinking for Agentic Work</title>
+<meta name="description" content="Find out what an agent needs to know before you ask for the work: the room and the desk, the four states of a fact, and when to use a paper or ask a person.">
+<link rel="stylesheet" href="assets/css/course.css">
+<script src="assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Systems Thinking <span>for Agentic Work</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="map.html" aria-current="true">1. Map</a></li>
+        <li><a href="loop.html">2. Loop</a></li>
+        <li><a href="handoff.html">3. Handoff</a></li>
+        <li><a href="assignments.html">Assignments</a></li>
+        <li><a href="toolkit.html">Toolkit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <p class="eyebrow">Move 1 of 3 · 12 minutes</p>
+  <h1>Map the context</h1>
+  <p class="lede">An agent works with what is in front of it. So before you ask for the work, find out what is in front of it, and what is not.</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <ul>
+      <li>list what an agent needs to know for one job</li>
+      <li>give each fact one of four states</li>
+      <li>decide whether to use a paper or ask a person</li>
+      <li>write a one-page desk for the agent</li>
+    </ul>
+  </div>
+
+  <h2 id="room-and-desk">The room and the desk</h2>
+  <p>Think of two places. The <a href="toolkit.html#room">room</a> holds everything that your organisation knows: files, chats, old versions, and what people carry in their heads. The <a href="toolkit.html#desk">desk</a> holds what the agent can see while it works: your request, its instructions, and the files that it opens. Engineers call this the agent’s <em>context</em>.<span class="snref"></span><span class="sidenote">To see what is on the desk in Claude Code, type <code>/context</code>. It <a href="https://code.claude.com/docs/en/context-window">shows what is using the space</a>, and which instruction files were loaded without your asking.</span></p>
+
+  <figure>
+    <div class="figure-scroll">
+      <svg class="diagram" viewBox="0 0 640 290" role="img" aria-label="The room holds current papers, old papers, papers that disagree, and what people know. The desk is smaller. You choose what goes from the room to the desk. The agent sees only the desk.">
+        <rect class="box" x="8" y="8" width="390" height="274" rx="14"/>
+        <text class="t-title" x="28" y="36">The room</text>
+        <text class="t-small" x="28" y="54">everything the organisation knows</text>
+
+        <rect class="m-map" x="28" y="76" width="104" height="54" rx="6"/><text x="80" y="108" text-anchor="middle">current paper</text>
+        <rect class="box-plain dashed" x="148" y="76" width="104" height="54" rx="6"/><text x="200" y="108" text-anchor="middle">old paper</text>
+        <rect class="box-plain" x="28" y="150" width="104" height="46" rx="6"/><text x="80" y="178" text-anchor="middle">“Tuesday”</text>
+        <rect class="box-plain" x="148" y="150" width="104" height="46" rx="6"/><text x="200" y="178" text-anchor="middle">“Thursday”</text>
+        <text class="t-small" x="140" y="216" text-anchor="middle">two papers that disagree</text>
+
+        <circle class="m-person" cx="325" cy="112" r="17"/><path class="m-person" d="M292 172c0-25 14-37 33-37s33 12 33 37z"/>
+        <text class="t-small" x="325" y="192" text-anchor="middle">what people know</text>
+        <text class="t-small" x="325" y="208" text-anchor="middle">and never wrote down</text>
+        <text class="t-small" x="28" y="262">Most of what is here is no use for today’s job.</text>
+
+        <rect class="m-handoff" x="476" y="76" width="156" height="138" rx="14"/>
+        <text class="t-title" x="554" y="104" text-anchor="middle">The desk</text>
+        <text class="t-small" x="554" y="122" text-anchor="middle">what the agent sees</text>
+        <rect class="m-map" x="500" y="140" width="108" height="54" rx="6"/><text x="554" y="164" text-anchor="middle">one page</text><text class="t-small" x="554" y="181" text-anchor="middle">with sources</text>
+        <path class="line-accent" d="M398 145H464"/><path class="arrowhead-accent" d="M474 145l-12-6v12z"/>
+        <text class="t-accent" x="436" y="132" text-anchor="middle">you</text>
+        <text class="t-small" x="436" y="166" text-anchor="middle">choose</text>
+      </svg>
+    </div>
+    <figcaption>The agent cannot see the room. It sees the desk, and somebody has to set it.</figcaption>
+  </figure>
+
+  <p>The agent will not tell you about the thing that is missing, because it does not know that the thing exists. Claude Code’s own guide puts it plainly: <q>What it can’t find is the information that was never in the repo.</q> Its first two examples are <q>a decision your team made in a meeting</q> and a process that <q>lives in one person’s head</q>.<span class="snref"></span><span class="sidenote"><a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a>. A <em>repo</em>, or repository, is the folder of files that a project keeps.</span></p>
+
+  <h2 id="more">More is not better</h2>
+  <p>You could put the whole room on the desk. Three things go wrong when you do.</p>
+  <ul>
+    <li><strong>Old papers look like new ones.</strong> The agent reads last year’s price list with the same respect as this year’s.</li>
+    <li><strong>The important line gets lost.</strong> Chroma, a search company, tested 18 language models and found that <q>performance grows increasingly unreliable as input length grows</q>.<span class="snref"></span><span class="sidenote"><a href="https://www.trychroma.com/research/context-rot">Context Rot</a>, July 2025. The models are older than the ones you use today. The size of the effect changes with each model, so test your own.</span></li>
+    <li><strong>Private things travel.</strong> Whatever the agent reads, it can repeat.</li>
+  </ul>
+  <p>Anthropic’s engineers describe the aim as <q>the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome</q>. They add that <q>minimal does not necessarily mean short</q>. Leave out what does not help. Keep what does, even if it fills a page.</p>
+
+  <h2 id="states">Four states of a fact</h2>
+  <p>Take one fact that the agent needs, and look at everything in the room that speaks about it. The fact is in one of four <a href="toolkit.html#states">states</a>. The examples come from Spokewell, an invented bike repair shop.</p>
+  <div class="table-wrap roomy">
+    <table>
+      <caption>The four states, and what to do</caption>
+      <thead><tr><th scope="col">State</th><th scope="col">What you find</th><th scope="col">At Spokewell</th><th scope="col">Use or ask</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">known</th><td>A current source says it, and nothing disagrees</td><td>The new opening hours are on the door and on the web page</td><td>Use it, and note the source</td></tr>
+        <tr><th scope="row">out of date</th><td>An older source says something else, and you can tell which is newer</td><td>Last year’s leaflet still shows the old hours</td><td>Use the newer one. Keep the older one off the desk</td></tr>
+        <tr><th scope="row">in conflict</th><td>Two sources disagree, and nothing tells you which is right</td><td>Two price lists, and neither has a date</td><td>Ask. Then write down which source is in charge</td></tr>
+        <tr><th scope="row">missing</th><td>Nobody has written it down</td><td>What to offer a customer whose bike is a week late</td><td>Ask</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Never leave a conflict on the desk for the agent to settle. If two files give different guidance, says the manual, <q>Claude may pick one arbitrarily</q>.<span class="snref"></span><span class="sidenote"><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>, also from the manual of Claude Code.</span></p>
+  <p>The last column is the decision that matters. <strong>Use</strong> a paper when a paper can settle the question. <strong>Ask</strong> when only a person can. People are busy, so a question that a paper could have answered is a question wasted.</p>
+
+  <section class="sorter" aria-labelledby="sorter-states-title">
+    <h3 id="sorter-states-title">Practice: which state is it in?</h3>
+    <p>It is Monday 4 October 2027. An agent is going to answer Spokewell’s customers. What is the state of each fact?</p>
+    <script type="application/json">
+    {
+      "id": "states",
+      "options": [
+        { "id": "known", "label": "known" },
+        { "id": "old", "label": "out of date" },
+        { "id": "conflict", "label": "in conflict" },
+        { "id": "missing", "label": "missing" }
+      ],
+      "items": [
+        { "text": "The September 2027 price list says that a standard service costs £45. Nothing else mentions the price.", "answer": "known", "why": "One current source, and nothing disagrees. Put the price on the desk, with the name of the list." },
+        { "text": "The web page says that the shop opens on Sundays. A note from last week says that Sunday opening has stopped.", "answer": "old", "why": "Two papers disagree, but their dates settle it. Use the note, and keep the old page off the desk." },
+        { "text": "The job card says that a bike will be ready on Tuesday. The workshop plan says Thursday. Neither one shows when it was written.", "answer": "conflict", "why": "Nothing here tells you which one to believe. Ask, and then write down which paper is in charge, so that nobody has to ask again." },
+        { "text": "Customers will want to know what happens if their bike is damaged in the shop. You find nothing about it.", "answer": "missing", "why": "The agent would have to make up a promise. Only the owner can decide what the shop offers." },
+        { "text": "Tam, a mechanic, knows which parts will arrive late. Tam keeps the list in their head.", "answer": "missing", "why": "Somebody knows, but no paper does. For the agent, that is the same as missing. Ask Tam." },
+        { "text": "The terms page was updated last month and gives a 90-day guarantee. The job cards say the same.", "answer": "known", "why": "Two sources agree, and one of them is new. You do not need to ask." },
+        { "text": "A printed sign says that bikes can be collected until 18:00. The new hours, which start today, say 17:30.", "answer": "old", "why": "The sign was right until yesterday. Use the new hours, and take the sign down as well." }
+      ]
+    }
+    </script>
+    <p class="sorter-fallback">This exercise needs JavaScript. The table above covers the same ground.</p>
+  </section>
+
+  <h2 id="method">Draw the map in fifteen minutes</h2>
+  <ol class="steps">
+    <li><h3>List the decisions, not the files</h3>What will the agent have to decide? <q>Which date do I give this customer?</q> is a decision. <code>jobs.csv</code> is only a place to look.</li>
+    <li><h3>Find the best source for each one</h3>It is a paper that you would trust, or a person who would know.</li>
+    <li><h3>Give each one a state</h3>Look for dates first, because a newer paper often cancels an older one. Then look for what the papers do <em>not</em> say. That is harder, and it is where the trouble usually is.</li>
+    <li><h3>Use or ask</h3>Write down the few questions that only a person can answer, and who to ask.</li>
+    <li><h3>Set the desk</h3>Write one page. Give every fact its source. Say what to do when an answer is not there.</li>
+  </ol>
+
+  <p>An agent can help with the first four steps, as long as you stop it from starting the work. Copy this:</p>
+  <div class="prompt"><pre>Read the request below. Do not start the work. First help me map what you need to know.
+
+1. List the decisions that you will have to make to do this job. Decisions, not files.
+2. For each one, say where the answer is and how old that source is.
+3. Give each one a state: known, out of date, in conflict, or missing.
+4. For everything that is not known, say what you would assume if I told you nothing.
+5. End with the three questions that I should take to a person, and say who might know.
+
+Use one table and at most 250 words. Do not fill a gap with a guess.
+
+The request:
+</pre></div>
+  <p>We tried it on a shop owner’s request for a page that shows customers the status of their repair. In half a minute the agent found that nobody had said how the page would be kept up to date, or what to tell a customer whose date had already passed. It cannot find everything. It still does not know what it has never seen, so step 3 remains yours.</p>
+
+  <h2 id="chat-and-file">The warning is in the chat, and the mistake is in the file</h2>
+  <p>Agents do notice gaps. In our trial runs of a job with a missing fact, four of five agents said in the chat that something was not settled. Four of the five then handed over a finished file that carried on without a word about it.<span class="snref"></span><span class="sidenote">Five runs of Claude Code in December 2026, with two models. That is enough to show that it happens, and too few to say how often.</span></p>
+  <p>Your customer gets the file. They never see the chat. Two habits help:</p>
+  <ul>
+    <li>Read both, every time.</li>
+    <li>Put the rule on the desk: <q>If you cannot find an answer, write NOT KNOWN in the file itself.</q></li>
+  </ul>
+
+  <h2 id="desk">What a good desk looks like</h2>
+  <div class="prompt"><pre># Answering customers at Spokewell, Monday 4 October 2027
+
+- A standard service costs £45. [price list, September 2027]
+- The shop closes at 17:30. [new hours, from 4 October]
+- For the day a bike will be ready, use workshop-plan.csv.
+  If another paper disagrees, the plan is right. [Odile, 1 October]
+- If a bike will be late, say sorry once and give the new day. [Odile, 4 October]
+- Never offer money back. Pass those messages to Odile. [Odile, 4 October]
+
+If you cannot find an answer here, write NOT KNOWN in the reply file
+and list the question at the end. Do not guess.</pre></div>
+  <p>It is short because each line was chosen. Every fact has a source, so the next person can check it or change it. Three lines came from asking Odile, who runs the shop, because no paper could have told you.</p>
+
+  <div class="reveal" id="map-desk" data-min-chars="60">
+    <h3>Think first: repair this desk</h3>
+    <p>A colleague wrote this desk for the same job. What would you change, and why?</p>
+    <pre>Spokewell was founded in 1998 and has won two awards.
+Repairs take three days.
+A puncture costs £12. The other list might say £14.
+Tam knows which parts are late.
+The alarm code is 2218.</pre>
+    <label for="map-desk-text">Your changes</label>
+    <textarea id="map-desk-text"></textarea>
+    <button class="button secondary" type="button" data-reveal hidden>Compare with ours</button>
+    <div class="reveal-answer">
+      <ul>
+        <li><strong>The awards:</strong> leave them out. They do not help with any decision.</li>
+        <li><strong>Three days:</strong> there is no source, and this is what the shop <em>promises</em>. What happens is in the plan. Point to the plan.</li>
+        <li><strong>The puncture:</strong> this fact is in conflict, and the writer has left the choice to the agent. Ask, and then write one price with its source.</li>
+        <li><strong>Tam:</strong> the agent cannot ask Tam. Get the list, or say what to do when a part is late.</li>
+        <li><strong>The alarm code:</strong> private. It could end up in a reply.</li>
+        <li><strong>What is not there:</strong> nothing says what to do when an answer is missing.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read next</p>
+    <p><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, by Anthropic’s engineers (2025). It explains why space on the desk is limited and how people use it well. If you have ten minutes, read the section called <q>The anatomy of effective context</q>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Five questions. Answer from memory before you scroll back.</p>
+    <script type="application/json">
+    {
+      "id": "map",
+      "questions": [
+        {
+          "id": "map-1",
+          "prompt": "An agent answers from last year’s price list, which is still in its folder. What is the best first fix?",
+          "options": ["Take the old list away", "Switch to a larger model", "Tell it to be careful", "Correct the reply by hand"],
+          "answer": 0,
+          "why": "The old list was on the desk, so the agent used it. Take it away, and the next reply is right as well."
+        },
+        {
+          "id": "map-2",
+          "prompt": "Which of these belongs in the first column of your map?",
+          "options": ["Which date do we promise?", "Every file in the folder", "How long will it take?", "The name of the model"],
+          "answer": 0,
+          "why": "Start from the decisions that the agent will have to make. Files come second, as places to look."
+        },
+        {
+          "id": "map-3",
+          "prompt": "Two papers give different prices, and neither shows a date. What do you do?",
+          "options": ["Ask the person in charge", "Use the more detailed one", "Let the agent choose one", "Give both to the customer"],
+          "answer": 0,
+          "why": "This fact is in conflict, so no paper can settle it. Ask, and then write down which source is in charge."
+        },
+        {
+          "id": "map-4",
+          "prompt": "In the chat, the agent warns you about a gap. Where do you look next?",
+          "options": ["In the file it wrote", "In your older chat sessions", "In the list of models", "In the customer’s last order"],
+          "answer": 0,
+          "why": "The customer gets the file and never sees the chat. Check that the warning is in the file too."
+        },
+        {
+          "id": "map-5",
+          "prompt": "Why not put everything you have on the desk?",
+          "options": ["Old text looks like new", "Agents open only one file", "Long files stop the agent", "It would finish too early"],
+          "answer": 0,
+          "why": "The agent cannot tell that a paper has expired unless something says so. Long desks also make the important line easier to lose."
+        }
+      ]
+    }
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Try this instead: name the four states of a fact, and say what you do about each one.</p>
+  </section>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a href="index.html"><span>Back</span>Home</a>
+    <a class="next" href="loop.html"><span>Next</span>2. Find the loop</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Systems Thinking for Agentic Work: a short course for people who build with AI agents.</p>
+    <p>The shops, campsites, people and numbers in the examples are invented. Sources are linked where they are used, and listed in the <a href="toolkit.html#sources">toolkit</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

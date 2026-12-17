@@ -1,0 +1,32 @@
+{
+  "name": "system-thinking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Systems Thinking for Agentic Work: a short learning site, with interactive practice, for graduate students who build for customers with coding agents.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.ts",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "lint:html": "html-validate \"*.html\"",
+    "check:site": "node scripts/check-site.ts",
+    "check:links": "node scripts/check-links.ts",
+    "check": "npm run typecheck && npm run build && npm test && npm run lint:html && npm run check:site",
+    "serve": "node scripts/serve.ts"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.3",
+    "html-validate": "^11.25.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2"
+  }
+}

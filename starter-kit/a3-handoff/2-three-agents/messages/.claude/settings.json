@@ -1,0 +1,14 @@
+{
+  "autoMemoryEnabled": false,
+  "claudeMdExcludes": [
+    "**/Users/*/.claude/CLAUDE.md",
+    "/home/*/.claude/CLAUDE.md"
+  ],
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "deny": [
+      "ListAgents",
+      "SendMessage"
+    ]
+  }
+}
