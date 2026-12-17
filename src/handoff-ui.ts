@@ -3,7 +3,8 @@
  *
  * A `section.handoff-check` holds a `<textarea>`, a `button[data-check]`, any number of
  * `button[data-example]` whose value is the id of an element with a ready-made handoff,
- * and an `[data-findings]` where the result goes. It starts hidden.
+ * and an `[data-findings]` where the result goes. It starts hidden. An example takes the
+ * place of the learner's own text, so a button to bring that text back appears with it.
  */
 import { lintHandoff, verdict } from "./handoff-lint.ts";
 
@@ -33,14 +34,37 @@ export function mountHandoffCheck(section: HTMLElement): void {
     target.replaceChildren(headline, ...(findings.length > 0 ? [list] : []));
   };
 
+  const examples = [...section.querySelectorAll<HTMLButtonElement>("button[data-example]")];
+  const textOf = (example: HTMLButtonElement): string =>
+    (doc.getElementById(example.dataset["example"] ?? "")?.textContent ?? "").trim();
+
+  let own = "";
+  const restore = doc.createElement("button");
+  restore.type = "button";
+  restore.className = "button secondary";
+  restore.dataset["restore"] = "";
+  restore.textContent = "Bring my own text back";
+  restore.hidden = true;
+  examples.at(-1)?.after(restore);
+
   button.addEventListener("click", check);
-  for (const example of section.querySelectorAll<HTMLButtonElement>("button[data-example]")) {
+  for (const example of examples) {
     example.addEventListener("click", () => {
-      const source = doc.getElementById(example.dataset["example"] ?? "");
-      textarea.value = (source?.textContent ?? "").trim();
+      const current = textarea.value;
+      if (current.trim() !== "" && !examples.some((other) => textOf(other) === current.trim())) {
+        own = current;
+        restore.hidden = false;
+      }
+      textarea.value = textOf(example);
       check();
     });
   }
+  restore.addEventListener("click", () => {
+    textarea.value = own;
+    restore.hidden = true;
+    check();
+    textarea.focus();
+  });
   section.hidden = false;
 }
 

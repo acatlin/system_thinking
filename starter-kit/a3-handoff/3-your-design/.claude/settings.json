@@ -8,7 +8,8 @@
     "blockReadsOutsideWorkingDirectories": true,
     "deny": [
       "ListAgents",
-      "SendMessage"
+      "SendMessage",
+      "Agent(fork)"
     ]
   }
 }

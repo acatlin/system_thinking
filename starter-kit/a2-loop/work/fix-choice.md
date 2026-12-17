@@ -8,8 +8,8 @@ List at least three changes that Quillbrook could make. For each one, name its r
 | | | | |
 | | | | |
 
-**I choose:** 
+**I choose:**
 
-**I expect:** 
+**I expect:**
 
-**I will know I was wrong if:** 
+**I will know I was wrong if:**

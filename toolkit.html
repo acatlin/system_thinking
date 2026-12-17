@@ -51,10 +51,10 @@
       <p><strong>Ask:</strong> why does this problem keep coming back?</p>
       <ol>
         <li>Go down: <strong>event</strong>, <strong>pattern</strong>, <strong>structure</strong>, <strong>belief</strong>.</li>
-        <li>Write the links. <strong>+</strong> is the same direction. <strong>−</strong> is the opposite one.</li>
+        <li>Write the links. <strong>+</strong> is the same direction: more leads to more. <strong>−</strong> is the opposite one: more leads to less.</li>
         <li>Count the minus signs. None or an even number: <strong>R</strong>, it feeds itself. An odd number: <strong>B</strong>, it corrects itself.</li>
         <li>Look for the pair: a <strong>quick fix</strong> that helps now, and a <strong>pile-up</strong> that comes later.</li>
-        <li>Choose a rung: <strong>numbers</strong>, <strong>information</strong>, <strong>rules</strong> or <strong>goal</strong>. Higher rungs change more.</li>
+        <li>Choose a rung: <strong>numbers</strong>, <strong>information</strong>, <strong>rules</strong> or <strong>goal</strong>. As a rule, higher rungs change more.</li>
       </ol>
       <p><strong>Afterwards:</strong> what would show you within two weeks that you were wrong?</p>
     </section>
@@ -85,16 +85,16 @@
     <dd>Our word for what an agent can see while it works. Engineers call it the <em>context</em>.</dd>
 
     <dt id="states">State of a fact</dt>
-    <dd><strong>Known:</strong> a current source says it, and nothing disagrees. <strong>Out of date:</strong> an older source says something else, and you can tell which is newer. <strong>In conflict:</strong> two sources disagree, and nothing tells you which is right. <strong>Missing:</strong> nobody has written it down.</dd>
+    <dd><strong>Known:</strong> a current source says it, and nothing disagrees. <strong>Out of date:</strong> an older source says something else, and you can tell which is newer. <strong>In conflict:</strong> two sources disagree, and nothing tells you which is right. <strong>Missing:</strong> nobody has written it down. The four names are our own.</dd>
 
     <dt id="iceberg">Iceberg</dt>
-    <dd>Four levels of looking at a problem. The <strong>event</strong> is what happened. The <strong>pattern</strong> is what keeps happening. The <strong>structure</strong> is how the work is set up, so that you get this pattern. The <strong>belief</strong> is what makes the structure seem sensible.</dd>
+    <dd>Four levels of looking at a problem. The <strong>event</strong> is what happened. The <strong>pattern</strong> is what keeps happening. The <strong>structure</strong> is how the work is set up, so that you get this pattern. The <strong>belief</strong> is what makes the structure seem sensible. Other teachers call the lowest level <em>mental models</em>.</dd>
 
     <dt id="pile">Pile</dt>
     <dd>Anything that builds up or runs down: unfinished bikes, unread messages, old rules. It grows as long as more comes in than goes out. The usual name is a <em>stock</em>, and what goes in and out are its <em>flows</em>.</dd>
 
     <dt id="link">Link</dt>
-    <dd>An arrow between two things that change. <strong>+</strong> means that they move in the same direction, and <strong>−</strong> means that they move in opposite directions.</dd>
+    <dd>An arrow between two things that change. <strong>+</strong> means that more of the first leads to more of the second, and <strong>−</strong> means that it leads to less, compared with what there would have been.</dd>
 
     <dt id="r-loop">R loop (reinforcing)</dt>
     <dd>A loop that feeds itself, for better or for worse. It has no minus signs, or an even number of them.</dd>
@@ -118,7 +118,7 @@
     <dd>The lead agent plans, decides, hands out and checks. A helper does one part. In Claude Code, a helper is called a <em>subagent</em>.</dd>
 
     <dt id="handoff">Handoff</dt>
-    <dd>One page that tells a helper everything it will know: the goal, what it is given, what it may not decide, what to hand back, and how it knows that it is done.</dd>
+    <dd>One page that tells a helper what it needs to know. Apart from the project’s own instruction files, that page is everything it has. Our five parts are the goal, what it is given, what it may not decide, what to hand back, and how it knows that it is done.</dd>
 
     <dt id="check">Check</dt>
     <dd>A question with two possible answers: pass or fail. Checks are worth most before the next step, where they can still stop a mistake.</dd>
@@ -154,6 +154,11 @@
       <p class="meta"><span class="tag">Map</span> The maker’s own documentation. It changes often.</p>
     </li>
     <li>
+      <h3><a href="https://code.claude.com/docs/en/context-window">What is on the desk</a> and <a href="https://code.claude.com/docs/en/sub-agents">helpers</a>, from the same manual</h3>
+      <p>The first page shows what fills the space while an agent works. The second says what a helper can and cannot see when it starts.</p>
+      <p class="meta"><span class="tag">Map</span> <span class="tag">Handoff</span> The maker’s own documentation</p>
+    </li>
+    <li>
       <h3><a href="https://openai.com/index/harness-engineering/">Harness engineering: leveraging Codex in an agent-first world</a></h3>
       <p>Ryan Lopopolo, OpenAI, February 2026. A team builds a product and writes no code by hand. It learns to give the agent <q>a map, not a 1,000-page instruction manual</q>.</p>
       <p class="meta"><span class="tag">Map</span> <span class="tag">Loop</span> One team’s report about its own product</p>
@@ -172,6 +177,11 @@
 
   <h3>Find the loop</h3>
   <ul class="resource-list">
+    <li>
+      <h3><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">Announcing the 2025 DORA Report</a></h3>
+      <p>Google’s DORA team, 2025. A survey of almost 5,000 technology professionals. Where the work around it is healthy, AI helps. Where it is not, AI makes the trouble bigger.</p>
+      <p class="meta"><span class="tag">Loop</span> A large survey. It shows what goes together, and not what causes what.</p>
+    </li>
     <li>
       <h3><a href="https://donellameadows.org/archives/dancing-with-systems/">Dancing with Systems</a></h3>
       <p>Donella Meadows. Fourteen habits for people who work with systems that they cannot control. Watch first, and change things second.</p>
@@ -223,7 +233,7 @@
     </li>
     <li>
       <h3><a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a></h3>
-      <p>2025. The authors studied over 1,600 records of agents at work, and found 14 ways to fail. Many are about how the work was specified and handed over.</p>
+      <p>2025. The authors read 150 records of agents at work closely, and found 14 ways to fail. Then they used their list to label more than 1,600. Many of the failures are about how the work was specified and handed over.</p>
       <p class="meta"><span class="tag">Handoff</span> Research, on seven systems that were popular at the time</p>
     </li>
     <li>

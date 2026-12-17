@@ -12,7 +12,7 @@ When an agent gets something wrong, most of us add a rule. That often works, and
 |---|---|
 | `desk-now` | The reply agent as it is today, with its 45 rules in `CLAUDE.md` |
 | `history` | `error-log.csv`: every wrong reply. `weekly.csv`: the count for each week |
-| `office` | `house-facts.md`: what is true today, kept by Ines. The agent has never been given it |
+| `office` | `house-facts.md`: what is true at Quillbrook today, kept by Ines |
 | `desk-next` | The same request and the same emails, with no instructions. You build the new desk here |
 | `work` | Your own pages |
 
@@ -24,7 +24,7 @@ Start your agent in the `desk-now` folder and paste this:
 Read REQUEST.md and do what it says.
 ```
 
-Then run the checker:
+Then run the checker, in your other terminal:
 
 ```
 python check.py a2
@@ -36,15 +36,15 @@ It shows which of the eight replies would mislead a guest, and which rule the ag
 
 ## 2. Go down the iceberg (20 minutes)
 
-Open the two files in `history`. Then fill in `work/iceberg.md`, from the top down: one event, the pattern over twelve weeks, the structure that produces it, and the belief that keeps the structure in place.
+Open `history/weekly.csv` and look for the week when it turns. Then open `history/error-log.csv`. Do not read all 39 rows. Choose **one topic that keeps coming back**, and follow it down the page: what went wrong, which rule was behind it, what was done about it, and what went wrong next.
 
-Back up each level with rows from the history, such as `E13` or `W4`. Look hard at the weeks before and after week 4.
+Now fill in `work/iceberg.md`, from the top down: one event, the pattern over twelve weeks, the structure that produces it, and the belief that keeps the structure in place. Back up each level with rows from the history, such as `E13` or `W4`.
 
 ## 3. Draw the loops (20 minutes)
 
-Fill in `work/loop.md`. List the links first. Each link says: when this goes up, that goes up too (`+`), or that goes down (`-`). Then join the links into loops.
+Fill in `work/loop.md`. List the links first. Each link says: more of this leads to more of that (`+`), or to less of that (`-`), than there would have been otherwise. Then join the links into loops.
 
-There are at least two. One makes a new rule feel like a good idea. The other works more slowly, and makes the pile worse. The checker tells you if a loop does not close, or if its label does not fit its signs.
+There are at least two. One does its work within a day. The other one takes weeks. The checker tells you if a loop does not close, or if its label does not fit its signs.
 
 If you get stuck, sketch it on paper, with one arrow for each link.
 
@@ -61,17 +61,9 @@ Choose one. Say what you expect, and what would show that you were wrong.
 
 ## 5. Build the new desk (15 minutes)
 
-Build your change in `desk-next`. At the very least it needs a `CLAUDE.md`. Two things may help:
+When your choice is written down, and not before, open [build.md](build.md). It names two things that may help you, and they would have given step 4 away.
 
-- **Ines's page of facts**, `office/house-facts.md`. You may copy it.
-- **An automatic check.** If your desk has its facts in a file called `facts.md`, this tells the agent at once when a draft relies on something that is not in it:
-
-  ```
-  python a2-loop/autocheck.py try
-  python a2-loop/autocheck.py on
-  ```
-
-  The first line shows you what the agent would be told. The second one switches the check on for Claude Code. If you use another agent, the top of `autocheck.py` says what to do.
+Build your change in `desk-next`. It needs a file called `CLAUDE.md`, because that is the page your agent reads by itself. If you put anything in another file, `CLAUDE.md` has to say so.
 
 ## 6. Run it, and then change a fact (10 minutes)
 

@@ -1,6 +1,6 @@
 # The loops
 
-**Links.** Name things that can go up or down, such as "wrong replies". The sign is `+` if the effect moves the same way as the cause, and `-` if it moves the opposite way. Under "Delay", write "no", or say how long the effect takes. Evidence means rows, as in the iceberg.
+**Links.** Name things that can go up or down, such as "wrong replies". Write `+` if more of the cause leads to more of the effect, and `-` if it leads to less. Compare with what there would have been otherwise. Under "Delay", write "no", or say how long the effect takes. Evidence means rows, as in the iceberg.
 
 | Link | Cause | Effect | Sign | Delay | Evidence |
 |---|---|---|---|---|---|
@@ -10,9 +10,9 @@
 | 3 | | | | | |
 | 4 | | | | | |
 
-**Loops.** A loop starts and ends at the same thing. Count its minus signs. None, or an even number, makes it reinforcing (R). An odd number makes it balancing (B). There are at least two loops here.
+**Loops.** A loop starts and ends at the same thing. Use exactly the same words for it each time. Count the minus signs. None, or an even number, makes the loop reinforcing (R). An odd number makes it balancing (B). There are at least two loops here, and one link can belong to both.
 
-| Loop | Links, in order | R or B | What it does, in one sentence |
+| Loop | Link numbers, in order | R or B | What it does, in one sentence |
 |---|---|---|---|
 | | | | |
 | | | | |

@@ -1,4 +1,4 @@
-id,week,topic,guest_asked,we_replied,what_was_true,rules_behind_it,how_we_found_out,days_to_find_out,what_we_did
+﻿id,week,topic,guest_asked,we_replied,what_was_true,rules_behind_it,how_we_found_out,days_to_find_out,what_we_did
 E01,1,dogs,Can our dog come to the Orchard field?,"Yes, dogs are welcome",No. Meadow field only,no rule yet,guest arrived,9,added R07
 E02,1,payment,Can I pay in cash?,"Yes, at reception",Cards only,no rule yet,guest phoned,3,added R08
 E03,1,arrival,When can we arrive?,From 14:00,From 15:00,R02,Farah spotted it,1,added R09

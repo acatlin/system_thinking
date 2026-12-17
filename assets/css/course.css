@@ -1007,6 +1007,13 @@ button.button {
   resize: vertical;
 }
 
+.reveal-hint {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  margin: 0 0 0.6rem;
+}
+
 .reveal-answer {
   margin-top: 0.9rem;
   padding-top: 0.9rem;

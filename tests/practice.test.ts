@@ -119,9 +119,14 @@ describe("lintHandoff", () => {
   it("does not count a heading with nothing under it", () => {
     assert.equal(written("# Handoff\n\n## Goal\n<!-- Who is it for? -->\n\n## What to hand back\nOne list.\n\n## Done\n"), "## What to hand back\nOne list.");
     const folder = join(STARTER_KIT_DIR, "a3-handoff", "3-your-design", "handoffs");
-    for (const name of readdirSync(folder)) {
-      assert.deepEqual(lintHandoff(readFileSync(join(folder, name), "utf8")), [], `${name} is still empty`);
+    for (const name of readdirSync(folder).filter((file) => file !== "review.md")) {
+      assert.deepEqual(lintHandoff(readFileSync(join(folder, name), "utf8")), [], `${name} holds nothing but hints`);
     }
+    assert.deepEqual(
+      lintHandoff(readFileSync(join(folder, "review.md"), "utf8")).filter((finding) => !finding.good),
+      [],
+      "the finished example in the kit should pass the site's own check",
+    );
     const half = lintHandoff("## Goal\nHelp the guests who arrive late find their pitch in the dark.\n\n## What to hand back\n<!-- name it -->\n");
     assert.ok(half.some((finding) => finding.good && finding.message === "Goal"));
     assert.ok(half.some((finding) => finding.message.startsWith("Not found. What to hand back")));
@@ -155,5 +160,37 @@ describe("mountHandoffCheck", () => {
     section.querySelector<HTMLButtonElement>("[data-example]")?.click();
     assert.equal(section.querySelectorAll('[data-good="false"]').length, 0);
     assert.equal(textarea.value, GOOD);
+  });
+
+  it("keeps the learner's own text when an example is loaded, and can bring it back", () => {
+    const dom = new JSDOM(`<!doctype html><html lang="en"><body>
+      <pre id="thin">Make the texts.</pre><pre id="full">${GOOD}</pre>
+      <section class="handoff-check" hidden>
+        <textarea></textarea><button type="button" data-check>Check</button>
+        <button type="button" data-example="thin">A thin one</button>
+        <button type="button" data-example="full">A full one</button><div data-findings></div>
+      </section></body></html>`);
+    const section = dom.window.document.querySelector<HTMLElement>("section");
+    assert.ok(section);
+    mountHandoffCheck(section);
+    const textarea = section.querySelector("textarea");
+    const restore = section.querySelector<HTMLButtonElement>("[data-restore]");
+    const [thin, full] = section.querySelectorAll<HTMLButtonElement>("[data-example]");
+    assert.ok(textarea && restore && thin && full);
+    assert.equal(restore.hidden, true);
+
+    thin.click();
+    assert.equal(restore.hidden, true, "there was nothing of the learner's own to keep");
+    full.click();
+    assert.equal(restore.hidden, true, "an example is not the learner's own text");
+
+    textarea.value = "My own handoff, after ten minutes of work.";
+    thin.click();
+    full.click();
+    assert.equal(textarea.value, GOOD);
+    assert.equal(restore.hidden, false);
+    restore.click();
+    assert.equal(textarea.value, "My own handoff, after ten minutes of work.");
+    assert.equal(restore.hidden, true);
   });
 });

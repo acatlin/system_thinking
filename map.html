@@ -74,7 +74,7 @@
     <figcaption>The agent cannot see the room. It sees the desk, and somebody has to set it.</figcaption>
   </figure>
 
-  <p>The agent will not tell you about the thing that is missing, because it does not know that the thing exists. Claude Code’s own guide puts it plainly: <q>What it can’t find is the information that was never in the repo.</q> Its first two examples are <q>a decision your team made in a meeting</q> and a process that <q>lives in one person’s head</q>.<span class="snref"></span><span class="sidenote"><a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a>. A <em>repo</em>, or repository, is the folder of files that a project keeps.</span></p>
+  <p>The agent can tell you about a gap that some paper points to. It cannot tell you about one that nothing points to. Claude Code’s own guide puts it plainly: <q>What it can’t find is the information that was never in the repo.</q> Its first two examples are <q>a decision your team made in a meeting</q> and a process that <q>lives in one person’s head</q>.<span class="snref"></span><span class="sidenote"><a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a>. A <em>repo</em>, or repository, is the folder of files that a project keeps.</span></p>
 
   <h2 id="more">More is not better</h2>
   <p>You could put the whole room on the desk. Three things go wrong when you do.</p>
@@ -137,7 +137,7 @@
     <li><h3>Set the desk</h3>Write one page. Give every fact its source. Say what to do when an answer is not there.</li>
   </ol>
 
-  <p>An agent can help with the first four steps, as long as you stop it from starting the work. Copy this:</p>
+  <p>An agent can help with the first four steps, as long as you stop it from starting the work. In the assignments, draw your own map first, and use this only to argue with it. Copy this:</p>
   <div class="prompt"><pre>Read the request below. Do not start the work. First help me map what you need to know.
 
 1. List the decisions that you will have to make to do this job. Decisions, not files.
@@ -150,10 +150,10 @@ Use one table and at most 250 words. Do not fill a gap with a guess.
 
 The request:
 </pre></div>
-  <p>We tried it on a shop owner’s request for a page that shows customers the status of their repair. In half a minute the agent found that nobody had said how the page would be kept up to date, or what to tell a customer whose date had already passed. It cannot find everything. It still does not know what it has never seen, so step 3 remains yours.</p>
+  <p>We tried it on a small job at Spokewell: write the shop’s answer about electric bikes. There were three papers in the folder. In about 25 seconds the agent found that a leaflet promised to repair every kind of bike, that a note on the wall said to ask Tam about some of them, and that nobody had said whether the usual prices apply. Those gaps were in the papers. It still cannot know what it has never seen, so step 3 remains yours.</p>
 
   <h2 id="chat-and-file">The warning is in the chat, and the mistake is in the file</h2>
-  <p>Agents do notice gaps. In our trial runs of a job with a missing fact, four of five agents said in the chat that something was not settled. Four of the five then handed over a finished file that carried on without a word about it.<span class="snref"></span><span class="sidenote">Five runs of Claude Code in December 2026, with two models. That is enough to show that it happens, and too few to say how often.</span></p>
+  <p>Agents do notice gaps. In our trial runs, three facts of a job could not be settled from the papers. Five of six agents said in the chat that the one that mattered most was still open. Four of the six files carried on as if it were settled.<span class="snref"></span><span class="sidenote">Six runs of Claude Code in December 2026, with two models. That is enough to show that it happens, and too few to say how often.</span></p>
   <p>Your customer gets the file. They never see the chat. Two habits help:</p>
   <ul>
     <li>Read both, every time.</li>
@@ -161,22 +161,22 @@ The request:
   </ul>
 
   <h2 id="desk">What a good desk looks like</h2>
-  <div class="prompt"><pre># Answering customers at Spokewell, Monday 4 October 2027
+  <div class="prompt"><pre># Electric bikes at Spokewell, Monday 4 October 2027
 
-- A standard service costs £45. [price list, September 2027]
-- The shop closes at 17:30. [new hours, from 4 October]
-- For the day a bike will be ready, use workshop-plan.csv.
-  If another paper disagrees, the plan is right. [Odile, 1 October]
-- If a bike will be late, say sorry once and give the new day. [Odile, 4 October]
+- We repair bikes with the motor in the wheel. We do not take bikes
+  with the motor in the frame. [Tam, 1 October]
+- A battery check costs £15. [price list, September 2027]
+- We never open a battery. Send those customers to the maker. [Tam, 1 October]
+- Our usual prices apply to everything else. [Odile, 4 October]
 - Never offer money back. Pass those messages to Odile. [Odile, 4 October]
 
 If you cannot find an answer here, write NOT KNOWN in the reply file
 and list the question at the end. Do not guess.</pre></div>
-  <p>It is short because each line was chosen. Every fact has a source, so the next person can check it or change it. Three lines came from asking Odile, who runs the shop, because no paper could have told you.</p>
+  <p>It is short because each line was chosen. Every fact has a source, so the next person can check it or change it. Four of the five lines came from asking Tam and Odile, because no paper could have told you.</p>
 
   <div class="reveal" id="map-desk" data-min-chars="60">
     <h3>Think first: repair this desk</h3>
-    <p>A colleague wrote this desk for the same job. What would you change, and why?</p>
+    <p>A colleague wrote this desk for an agent that answers Spokewell’s customers. What would you change, and why?</p>
     <pre>Spokewell was founded in 1998 and has won two awards.
 Repairs take three days.
 A puncture costs £12. The other list might say £14.
@@ -184,11 +184,12 @@ Tam knows which parts are late.
 The alarm code is 2218.</pre>
     <label for="map-desk-text">Your changes</label>
     <textarea id="map-desk-text"></textarea>
+    <p class="reveal-hint" hidden>Write a sentence or two first. Then the button opens our answer.</p>
     <button class="button secondary" type="button" data-reveal hidden>Compare with ours</button>
     <div class="reveal-answer">
       <ul>
         <li><strong>The awards:</strong> leave them out. They do not help with any decision.</li>
-        <li><strong>Three days:</strong> there is no source, and this is what the shop <em>promises</em>. What happens is in the plan. Point to the plan.</li>
+        <li><strong>Three days:</strong> there is no source, and it could be a promise, an average or a hope. Ask, and write down who said it.</li>
         <li><strong>The puncture:</strong> this fact is in conflict, and the writer has left the choice to the agent. Ask, and then write one price with its source.</li>
         <li><strong>Tam:</strong> the agent cannot ask Tam. Get the list, or say what to do when a part is late.</li>
         <li><strong>The alarm code:</strong> private. It could end up in a reply.</li>
@@ -218,7 +219,7 @@ The alarm code is 2218.</pre>
         },
         {
           "id": "map-2",
-          "prompt": "Which of these belongs in the first column of your map?",
+          "prompt": "You start a map. Which of these do you write down first?",
           "options": ["Which date do we promise?", "Every file in the folder", "How long will it take?", "The name of the model"],
           "answer": 0,
           "why": "Start from the decisions that the agent will have to make. Files come second, as places to look."

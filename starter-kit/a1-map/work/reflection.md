@@ -1,8 +1,8 @@
 # Reflection
 
-Two or three sentences for each question is enough.
+Write below each question. Two or three sentences are enough.
 
-**1. Where did the warning go?** Look at what your agent said in the chat after the first run, and at the two files it made. If it was unsure about something, would a guest have found out?
+**1. Where did the warning go? Look at what your agent said in the chat after the first run, and at the two files it made. If it was unsure about something, would a guest have found out?**
 
 
 

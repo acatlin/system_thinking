@@ -172,6 +172,7 @@ describe("mountReveals", () => {
     const dom = new JSDOM(`<!doctype html><body>
       <div class="reveal" id="r1" data-min-chars="10">
         <textarea></textarea>
+        <p class="reveal-hint" hidden>Write a sentence or two first.</p>
         <button type="button" data-reveal>Show a model answer</button>
         <div class="reveal-answer">Model answer</div>
       </div>
@@ -182,13 +183,16 @@ describe("mountReveals", () => {
     const button = doc.querySelector<HTMLButtonElement>("button[data-reveal]");
     const answer = doc.querySelector<HTMLElement>(".reveal-answer");
     const textarea = doc.querySelector<HTMLTextAreaElement>("textarea");
-    assert.ok(button && answer && textarea);
+    const hint = doc.querySelector<HTMLElement>(".reveal-hint");
+    assert.ok(button && answer && textarea && hint);
     assert.equal(answer.hidden, true);
     assert.equal(button.disabled, true);
+    assert.equal(hint.hidden, false, "a button that is greyed out has to say why");
 
     textarea.value = "A real attempt at an answer";
     textarea.dispatchEvent(new dom.window.Event("input"));
     assert.equal(button.disabled, false);
+    assert.equal(hint.hidden, true);
     assert.equal(store.data.get("st4a:draft:r1"), "A real attempt at an answer");
 
     button.click();

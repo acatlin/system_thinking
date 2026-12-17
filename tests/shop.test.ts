@@ -94,6 +94,16 @@ describe("the bike shop model", () => {
     assert.ok(fullOn !== undefined && fullOn <= SHOP.busyTo, `full on day ${fullOn}`);
   });
 
+  it("a status page helps a little below about a minute and a half for each bike, and the shop fills up whatever it costs", () => {
+    const at = (pageMinutes: number) => outcomeOf(simulate("page", { ...GUESSES, pageMinutes }));
+    const nothing = outcome("nothing");
+    assert.ok(at(1.5).end.turnedAway < nothing.end.turnedAway, "just under the line, it is better than nothing");
+    assert.ok(at(1.75).end.turnedAway > nothing.end.turnedAway, "just over the line, it is worse");
+    for (const minutes of [0, 1, 1.5, 2, 4]) {
+      assert.notEqual(at(minutes).fullOn, undefined, `${minutes} minutes for each bike`);
+    }
+  });
+
   it("telling customers works while about a third of them or fewer still phone", () => {
     const at = (stillPhone: number) => outcomeOf(simulate("tell", { ...GUESSES, stillPhone }));
     assert.equal(at(0.33).growing, false);
@@ -135,7 +145,9 @@ describe("what the loop page says about the shop", () => {
     const days = simulate("nothing");
     const text = (document.querySelector("main")?.textContent ?? "").replace(/\s+/gu, " ");
     assert.match(text, new RegExp(`${days[0]?.finished.toFixed(1)} a day`, "u"));
-    assert.match(text, new RegExp(`After eight weeks there are ${Math.round((days[39]?.waiting ?? 0) - SHOP.waitingAtStart)} more bikes`, "u"));
+    const steady = Math.round(40 * Number((SHOP.newPerDay - (days[0]?.finished ?? 0)).toFixed(1)));
+    const grown = Math.round((days[39]?.waiting ?? 0) - SHOP.waitingAtStart);
+    assert.match(text, new RegExp(`After eight weeks there are ${grown} more bikes on the floor, and not ${steady}`, "u"));
     assert.equal((outcome("faster").fullOn ?? 0) - (outcome("nothing").fullOn ?? 0), 2, "the page says that faster calls buy two days");
   });
 });

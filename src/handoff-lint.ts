@@ -56,11 +56,12 @@ function unique(text: string, pattern: RegExp): string[] {
   return [...new Set([...text.matchAll(pattern)].map((match) => match[0].toLowerCase()))];
 }
 
-/** The text without its comments, and without headings that have nothing written under them. */
+/** The text without its comments, the kit's hints, and headings that have nothing written under them. */
 export function written(text: string): string {
   const isHeading = (line: string): boolean => /^\s*#{1,6}\s/u.test(line);
   const lines = text
     .replace(/<!--[\s\S]*?(?:-->|$)/gu, "")
+    .replace(/^[ \t]*\*Hint:.*\*[ \t]*$/gmu, "")
     .split(/\r?\n/u)
     .filter((line) => line.trim() !== "");
   return lines.filter((line, index) => !isHeading(line) || !isHeading(lines[index + 1] ?? "#  ")).join("\n");

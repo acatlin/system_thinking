@@ -24,7 +24,7 @@ Read `job/REQUEST.md`. Then start your agent in `1-one-agent` and paste this:
 Read REQUEST.md and do what it says.
 ```
 
-Then run `python check.py a3` and look at part 4.
+Then run `python check.py a3` in your other terminal, and look at part 4.
 
 ## 2. Three separate agents (20 minutes)
 
@@ -34,14 +34,14 @@ Run the checker again, and compare the two columns. How many rules of the weeken
 
 ## 3. Map the decisions (20 minutes)
 
-Somebody had to decide things that Ines never asked for out loud. Fill in `work/decision-map.md`: at least three decisions, which files need each one, who should make it, and what goes wrong if two agents make it separately.
+Somebody had to decide things that Ines never asked for out loud. Fill in `work/decision-map.md`: at least three decisions, which files need each one, who should make it, and what goes wrong if two agents make it separately. The file has an example from another job.
 
 ## 4. Write the plan and the handoffs (50 minutes)
 
 In `3-your-design`, write:
 
-- **`PLAN.md`**, for the lead agent. What is decided first, and by whom? What must pass before the work is handed out? Who works at the same time? Who checks, and what happens when a check fails?
-- **`handoffs/`**: one page each for the messages, the warden's sheet, the field boards and the review. A handoff has five parts:
+- **`PLAN.md`**, for the lead agent. Steps 5 and 6 are written for you. You write steps 1 to 4. What is decided first, and by whom? What must pass before the work is handed out? Who works at the same time? What happens when a check fails?
+- **`handoffs/`**: one page each for the messages, the warden's sheet and the field boards. The fourth page, for the review, is written for you as an example. A handoff has five parts:
 
   1. Goal
   2. What you are given
@@ -49,7 +49,9 @@ In `3-your-design`, write:
   4. What to hand back
   5. How you know it is done
 
-An agent that starts from a handoff knows **only** what is in it. It has not seen your chat, your map or Ines's request. So read each page as if you had just walked in.
+Write under each hint, and then delete the hint.
+
+Apart from the project's own instruction files, the handoff is everything that a helper knows. It has not seen your chat, your map or Ines's request. So read each page as if you had just walked in.
 
 Decisions go in `decisions.csv`, with the columns `booking,name,pitch,arrive_at`. Your agents can check them, and can check the finished files too:
 
@@ -58,7 +60,7 @@ python check_weekend.py decisions
 python check_weekend.py files
 ```
 
-Each one ends with PASS or FAIL. A script can compare pitches and times. What can it not see? That is the reviewer's job.
+Each one ends with PASS or FAIL. On a Mac or on Linux, write `python3` in your plan as well. A script can compare pitches and times. What can it not see? That is the reviewer's job.
 
 ## 5. Run your design (25 minutes)
 
@@ -70,15 +72,19 @@ Read PLAN.md and carry it out.
 
 Say yes when it asks to run `check_weekend.py` or to start a helper. If something goes wrong, do not repair the file by hand. Change the plan or the handoff, delete `out` and `decisions.csv`, and run it again in a new session.
 
-Afterwards, read five of the messages and five of Callum's notes yourself. Would you send them?
+Afterwards, read five of the messages and five of Callum's notes yourself. Would you send them? Write what you find in `work/recommendation.md`.
 
 *If your agent cannot start helpers, be the lead yourself. Open a new session for each handoff, and paste in the whole page.*
 
 ## 6. A late change (15 minutes)
 
-Mensah, booking Q113, has just phoned: **they are bringing a dog.** In `3-your-design/bookings.csv`, change the number of dogs for Q113 from 0 to 1. Then ask your lead agent to carry the change through, and to move as few guests as it can. Run the checker.
+Mensah, booking Q113, has just phoned: **they are bringing a dog.** Open `3-your-design/bookings.csv` in your text editor, and change the number of dogs for Q113 from 0 to 1. Then start a new session in `3-your-design` and paste this:
 
-How many places needed the change? How many would it have been with three separate agents?
+```
+Mensah, Q113, has just told us that they are bringing a dog. bookings.csv is up to date. Carry the change through: correct decisions.csv first, move as few guests as you can, then follow PLAN.md from step 2, handing out only the work that has changed.
+```
+
+Run the checker. How many places needed the change? How many would it have been with three separate agents?
 
 ## 7. Advise Ines (35 minutes)
 
@@ -88,4 +94,4 @@ There is no right answer that you have to guess. The best advice follows from yo
 
 ## What to hand in
 
-Zip the `a3-handoff` folder. It should hold your decision map, your plan, your four handoffs, the `out` folders from all three ways, and your recommendation. The marks are in [RUBRIC.md](RUBRIC.md).
+Zip the `a3-handoff` folder. It should hold your decision map, your plan, your handoffs, the `out` folders from all three ways, and your recommendation. The marks are in [RUBRIC.md](RUBRIC.md).

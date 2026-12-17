@@ -1,6 +1,8 @@
 # Reflection
 
-**1. Which link did your change cut or weaken? How do you know?**
+Write below each question.
+
+**1. Which link did your change cut or weaken? How do you know? If you left the automatic check off, say why.**
 
 
 

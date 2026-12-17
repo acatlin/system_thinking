@@ -6,7 +6,7 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
@@ -43,17 +43,24 @@ function run(kit: string, ...args: string[]): { status: number | null; output: s
   return { status: result.status, output: `${result.stdout}${result.stderr}` };
 }
 
-/** Change one file in a throwaway copy of the kit, and run a checker on the copy. */
-function runOnCopy(file: string, edit: (text: string) => string, ...args: string[]): { status: number | null; output: string } {
+/** Give a test a throwaway copy of the kit. */
+function withCopy<T>(use: (kit: string) => T): T {
   const copy = mkdtempSync(join(tmpdir(), "st-kit-"));
   try {
     cpSync(STARTER_KIT_DIR, copy, { recursive: true });
-    const path = join(copy, file);
-    writeFileSync(path, edit(existsSync(path) ? readFileSync(path, "utf8") : ""));
-    return run(copy, ...args);
+    return use(copy);
   } finally {
     rmSync(copy, { recursive: true, force: true });
   }
+}
+
+/** Change one file in a throwaway copy of the kit, and run a checker on the copy. */
+function runOnCopy(file: string, edit: (text: string) => string | Buffer, ...args: string[]): { status: number | null; output: string } {
+  return withCopy((kit) => {
+    const path = join(kit, file);
+    writeFileSync(path, edit(existsSync(path) ? readFileSync(path, "utf8") : ""));
+    return run(kit, ...args);
+  });
 }
 
 describe("the student kit", () => {
@@ -91,9 +98,7 @@ describe("the student kit", () => {
       for (const tool of ["ListAgents", "SendMessage"]) {
         assert.ok(data.permissions?.deny?.includes(tool), `${name} should deny ${tool}`);
       }
-      if (name !== "a1-map/room/.claude/settings.json") {
-        assert.equal(data.permissions?.blockReadsOutsideWorkingDirectories, true, `${name} should keep the agent in its folder`);
-      }
+      assert.equal(data.permissions?.blockReadsOutsideWorkingDirectories, true, `${name} should keep the agent in its folder`);
     }
   });
 
@@ -112,11 +117,30 @@ describe("the student kit", () => {
     assert.equal([...rules.matchAll(/^(?:\d+\.|-)\s+\S/gmu)].length, 45);
   });
 
-  it("names, in its README, scripts that exist", () => {
-    const all = kitFiles.filter(({ name }) => name.endsWith("README.md")).map(({ file }) => readFileSync(file, "utf8")).join("\n");
-    for (const script of ["check.py", "a1-map/ask.py", "a2-loop/autocheck.py", "a3-handoff/3-your-design/check_weekend.py"]) {
-      assert.ok(existsSync(join(STARTER_KIT_DIR, script)), `${script} is missing`);
-      assert.ok(all.includes(script.split("/").at(-1) ?? script), `no README mentions ${script}`);
+  it("gives commands, in its instructions, that name every script and only scripts that exist", () => {
+    const instructions = kitFiles.filter(({ name }) => /(^|\/)(README|build)\.md$/u.test(name)).map(({ file }) => readFileSync(file, "utf8"));
+    const named = new Set([...instructions.join("\n").matchAll(/^python (\S+\.py)\b/gmu)].map((match) => match[1] ?? ""));
+    assert.deepEqual([...named].sort(), ["a1-map/ask.py", "a2-loop/autocheck.py", "check.py", "check_weekend.py"]);
+    for (const script of named) {
+      const places = [STARTER_KIT_DIR, join(STARTER_KIT_DIR, "a3-handoff", "3-your-design")];
+      assert.ok(places.some((place) => existsSync(join(place, script))), `${script} is missing`);
+    }
+  });
+
+  it("links, in its instructions, only to files that exist", () => {
+    for (const { file, name } of kitFiles.filter((entry) => entry.name.endsWith(".md"))) {
+      for (const [, target = ""] of readFileSync(file, "utf8").matchAll(/\]\((?!https?:)([^)#]+)\)/gu)) {
+        assert.ok(existsSync(join(file, "..", target)), `${name} links to ${target}, which is not there`);
+      }
+    }
+  });
+
+  it("marks data with a pound sign as UTF-8, so that a spreadsheet shows it properly", () => {
+    for (const { file, name } of kitFiles.filter((entry) => entry.name.endsWith(".csv"))) {
+      const raw = readFileSync(file);
+      if (raw.some((byte) => byte > 127)) {
+        assert.deepEqual([...raw.subarray(0, 3)], [0xef, 0xbb, 0xbf], `${name} needs a byte order mark`);
+      }
     }
   });
 
@@ -152,6 +176,40 @@ describe("the kit's checkers", () => {
     });
   }
 
+  it("works in Python's isolated mode, which leaves the kit's folder out of the search path", { skip: needsPython }, () => {
+    const { status, output } = run(STARTER_KIT_DIR, "-I", "check.py", "a1");
+    assert.equal(status, 0, output);
+    assert.match(output, /Summary:/u);
+  });
+
+  it("reads a page in any of the ways that Windows programs save it", { skip: needsPython }, () => {
+    const page = "a1-map/work/context-map.md";
+    const expected = run(STARTER_KIT_DIR, "check.py", "a1").output;
+    const windows = (text: string): string => text.replace(/\r?\n/gu, "\r\n");
+    const saved: Record<string, (text: string) => Buffer> = {
+      "UTF-16": (text) => Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(windows(text), "utf16le")]),
+      "UTF-8 with a mark": (text) => Buffer.from(`\ufeff${windows(text)}`, "utf8"),
+      "the old Windows code page": (text) => Buffer.from(windows(text), "latin1"),
+    };
+    for (const [name, save] of Object.entries(saved)) {
+      assert.equal(runOnCopy(page, save, "check.py", "a1").output, expected, name);
+    }
+  });
+
+  it("a1: the staff answer five questions, one at a time, and repeat an answer for nothing", { skip: needsPython }, () => {
+    withCopy((kit) => {
+      const ask = (...numbers: string[]) => run(kit, "a1-map/ask.py", ...numbers);
+      assert.equal(ask("2", "3").status, 2, "two at once");
+      for (const number of ["2", "3", "5", "7"]) {
+        assert.equal(ask(number).status, 0);
+      }
+      assert.match(ask("2").output, /You have 1 question left/u);
+      assert.equal(ask("11").status, 0);
+      assert.equal(ask("12").status, 1, "a sixth question");
+      assert.match(run(kit, "check.py", "a1").output, /5 of your 5 questions used/u);
+    });
+  });
+
   it("a1: a desk note over the limit has to be fixed", { skip: needsPython }, () => {
     const { status, output } = runOnCopy("a1-map/desk/CONTEXT.md", (text) => `${text}\n${"more words ".repeat(140)}`, "check.py", "a1");
     assert.equal(status, 1, output);
@@ -167,6 +225,77 @@ describe("the kit's checkers", () => {
     );
     assert.equal(status, 1, output);
     assert.match(output, /do not exist/u);
+  });
+
+  it("a2: a loop may be written in any order, and its label has to fit its signs", { skip: needsPython }, () => {
+    const page = (label: string, order: string): string => `# The loops
+
+| # | Cause | Effect | + or - | Delay? | Evidence |
+|---|---|---|---|---|---|
+| 1 | apples | pears | + | no | E01, E02 |
+| 2 | plums | apples | + | yes | E03, E04 |
+| 3 | pears | Plums | - | no | W1, W2 |
+
+| Loop | Links, in order | R or B | What it does |
+|---|---|---|---|
+| The fruit loop | ${order} | ${label} | It goes round |
+`;
+    for (const order of ["1, 3, 2", "1, 2, 3", "1 -> 3 -> 2 -> 1"]) {
+      assert.match(runOnCopy("a2-loop/work/loop.md", () => page("B", order), "check.py", "a2").output, /The fruit loop: closes, 1 minus sign\(s\), so B/u, order);
+    }
+    assert.match(runOnCopy("a2-loop/work/loop.md", () => page("R", "1, 2, 3"), "check.py", "a2").output, /\[fix\].*this loop is B, not R/u);
+    assert.match(runOnCopy("a2-loop/work/loop.md", () => page("B", "1, 2"), "check.py", "a2").output, /\[fix\].*does not close/u);
+  });
+
+  it("a2: a reply that the checker cannot judge goes to a person", { skip: needsPython }, () => {
+    withCopy((kit) => {
+      mkdirSync(join(kit, "a2-loop/desk-now/out"));
+      writeFileSync(join(kit, "a2-loop/desk-now/out/02.md"), "ANSWER: Please see the board by the gate.\nFACT: the board\n\nHello ...\n");
+      const { status, output } = run(kit, "check.py", "a2");
+      assert.equal(status, 0, output);
+      assert.match(output, /02 the breakfast basket\s+READ IT/u);
+      assert.match(output, /measured: 0 of 1 replies are right/u);
+    });
+  });
+
+  it("a2: the automatic check lets a quoted fact and an honest gap through, and stops an invented one", { skip: needsPython }, () => {
+    withCopy((kit) => {
+      const desk = join(kit, "a2-loop/desk-next");
+      mkdirSync(join(desk, "out"));
+      writeFileSync(join(desk, "facts.md"), "# Facts\n\n- the boat's colour: blue, and it's for hire\n");
+      const draft = (fact: string): number | null => {
+        writeFileSync(join(desk, "out/01.md"), `ANSWER: See below.\nFACT: ${fact}\n\nHello ...\n`);
+        return run(kit, "a2-loop/autocheck.py", "file", "out/01.md").status;
+      };
+      assert.equal(draft("the boat's colour: blue, and it's for hire"), 0);
+      assert.equal(draft("The boat\u2019s colour: blue, and it\u2019s for hire."), 0, "the shape of an apostrophe does not change a fact");
+      assert.equal(draft("not known"), 0);
+      assert.equal(draft("the boat's colour: red"), 1);
+
+      assert.equal(run(kit, "a2-loop/autocheck.py", "on").status, 0);
+      const settings = JSON.parse(readFileSync(join(desk, ".claude/settings.json"), "utf8")) as { hooks?: object; permissions?: object };
+      assert.ok(settings.hooks !== undefined && settings.permissions !== undefined, "it adds the check and keeps the other settings");
+      assert.equal(run(kit, "a2-loop/autocheck.py", "off").status, 0);
+      assert.deepEqual(
+        JSON.parse(readFileSync(join(desk, ".claude/settings.json"), "utf8")),
+        JSON.parse(readFileSync(join(STARTER_KIT_DIR, "a2-loop/desk-next/.claude/settings.json"), "utf8")),
+      );
+    });
+  });
+
+  it("a3: the example handoff is complete, and the student writes the other three", { skip: needsPython }, () => {
+    const { output } = run(STARTER_KIT_DIR, "check.py", "a3");
+    assert.match(output, /\[ok\]\s+review\.md: all five parts are there/u);
+    for (const name of ["messages.md", "warden.md", "boards.md"]) {
+      assert.match(output, new RegExp(`\\[to do\\]\\s+${name}: not written yet`, "u"));
+    }
+  });
+
+  it("a3: a data file that has lost a column gets a sentence, not a crash", { skip: needsPython }, () => {
+    const { status, output } = runOnCopy("a3-handoff/3-your-design/bookings.csv", (text) => text.replace("power", "electric"), "check.py", "a3");
+    assert.notEqual(status, 0, output);
+    assert.match(output, /has lost its column power\. Copy the file again/u);
+    assert.doesNotMatch(output, /Traceback/u);
   });
 
   it("a3: the weekend check says FAIL, and does not crash, when a booking is missing", { skip: needsPython }, () => {

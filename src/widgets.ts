@@ -9,7 +9,8 @@ import { readProgress, type KeyValueStore } from "./quiz-core.ts";
  * Think first, then reveal. A `.reveal` block holds an optional `<textarea>`,
  * a `<button data-reveal>` and a `.reveal-answer` that starts hidden. When the
  * block sets `data-min-chars`, the button stays disabled until the learner has
- * written that much: producing an answer before seeing one is the point.
+ * written that much: producing an answer before seeing one is the point. A
+ * `.reveal-hint` says so for as long as the button is disabled.
  */
 export function mountReveals(doc: Document, store?: KeyValueStore): void {
   for (const block of doc.querySelectorAll<HTMLElement>(".reveal")) {
@@ -18,6 +19,7 @@ export function mountReveals(doc: Document, store?: KeyValueStore): void {
     if (button === null || answer === null) {
       continue;
     }
+    const hint = block.querySelector<HTMLElement>(".reveal-hint");
     const textarea = block.querySelector<HTMLTextAreaElement>("textarea");
     const minChars = Number.parseInt(block.dataset["minChars"] ?? "0", 10) || 0;
     const storageKey = block.id === "" ? undefined : `st4a:draft:${block.id}`;
@@ -28,6 +30,9 @@ export function mountReveals(doc: Document, store?: KeyValueStore): void {
     const refresh = (): void => {
       const written = textarea?.value.trim().length ?? 0;
       button.disabled = textarea !== null && written < minChars;
+      if (hint !== null) {
+        hint.hidden = !button.disabled;
+      }
     };
 
     if (textarea !== null) {

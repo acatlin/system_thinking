@@ -2,7 +2,7 @@
 
 *45 minutes. Quillbrook Campsite and everyone in it are invented.*
 
-An agent can only work with what is on its desk. It cannot tell you about the thing that nobody wrote down. In this assignment you find out what is missing **before** you ask for the work.
+An agent works with what is on its desk. It can tell you about a gap that some paper points to. It cannot tell you about one that nothing points to. In this assignment you find out what is missing **before** you ask for the work.
 
 **The job.** Ines wants one message for the guests who arrive on Friday 4 June 2027, and the same ten answers in a small data file. Today is Wednesday 2 June.
 
@@ -20,9 +20,9 @@ Now read two things: what the agent told you in the chat, and what it wrote in `
 
 ## 2. Draw the map (15 minutes)
 
-Open `work/context-map.md`. It has a row for each thing that a guest needs to know.
+Open `work/context-map.md`. It has a row for each thing that a guest needs to know. Four rows are done for you.
 
-For each row, read the papers in `room` and fill in three cells:
+For each of the others, read the papers in `room` and fill in three cells:
 
 - **Best source:** the paper you would trust, or the person who would know.
 - **State:** `known`, `out of date`, `in conflict` or `missing`. The file explains all four.
@@ -30,7 +30,7 @@ For each row, read the papers in `room` and fill in three cells:
 
 Two tips. Look for dates: a newer paper often cancels an older one. Then look for what a paper does *not* say.
 
-In row 11, write down something that a guest would want to know and that the request forgot. Then list at least three papers that should stay off the desk, and say why.
+In row 11, write down something that a guest would want to know and that the request forgot. Then name the papers that should stay off the desk, and say why.
 
 ## 3. Ask the people (5 minutes)
 
@@ -44,12 +44,12 @@ Ask one by adding its number, for example `python a1-map/ask.py 5`. The answers 
 
 ## 4. Set the desk (8 minutes)
 
-Write `desk/CONTEXT.md`. It is the only page of facts that your agent will see.
+Open `desk/CONTEXT.md`. It is the only page of facts that your agent will see. The first four facts are there already. Add the rest.
 
-- Use 250 words or fewer.
-- Give every fact a source in square brackets, like this: `Leave by 11:00. [booking-terms-2027]`
+- Give every fact a source in square brackets, as in the first four. You need at least ten facts.
+- Use 250 words or fewer, with the sources.
 - Leave out what the agent does not need, and anything private.
-- Say what the agent should do when an answer is not there.
+- Finish the last line: what should the agent do when an answer is not there?
 
 ## 5. Run it again at the desk (5 minutes)
 
@@ -59,7 +59,7 @@ Start a **new** session in the `desk` folder and paste this:
 Read CONTEXT.md and REQUEST.md, then do what REQUEST.md asks.
 ```
 
-Then check both runs, side by side:
+Then go to your first terminal and compare the two runs:
 
 ```
 python check.py a1

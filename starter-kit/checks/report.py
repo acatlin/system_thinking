@@ -2,12 +2,17 @@
 from __future__ import annotations
 
 import base64
+import csv
+import io
 import json
 import re
 import sys
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parents[1]
+
+# Words that turn a promise into a refusal.
+NO = r"(?:\b(?:no|not|never|nor|neither|none|cannot|without|unable|unfortunately|afraid|banned)\b|n't\b)"
 
 
 def prepare_output() -> None:
@@ -53,13 +58,35 @@ class Report:
 
 
 def read(path: Path) -> str | None:
-    """The text of a file, or None if it is not there."""
+    """The text of a file in any of the ways that Windows programs save it, or None if it is not there."""
     try:
-        return path.read_text(encoding="utf-8-sig")
+        raw = path.read_bytes()
     except FileNotFoundError:
         return None
-    except UnicodeDecodeError:
-        return path.read_text(encoding="cp1252", errors="replace")
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        text = raw.decode("utf-16", errors="replace")
+    else:
+        try:
+            text = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = raw.decode("cp1252", errors="replace")
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
+def read_table(path: Path) -> list[dict[str, str]] | None:
+    """The rows of a .csv file, with lower-case column names. Some spreadsheets put ; where others put a comma."""
+    text = read(path)
+    if text is None:
+        return None
+    text = re.sub(r"^```\w*\n|\n```\s*$", "", text.strip())
+    header = text.split("\n", 1)[0]
+    rows = csv.DictReader(io.StringIO(text), delimiter=";" if header.count(";") > header.count(",") else ",", skipinitialspace=True)
+    return [{(key or "").strip().lower(): (value or "").strip() for key, value in row.items() if key} for row in rows]
+
+
+def without_hints(text: str) -> str:
+    """Leave out the hints that the pages come with (*Hint: ...*), and keep whatever the student wrote."""
+    return re.sub(r"\*Hint:[^*]*\*|<!--.*?-->", "", text, flags=re.S)
 
 
 def words(text: str) -> int:
@@ -67,6 +94,36 @@ def words(text: str) -> int:
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
     text = re.sub(r"[*_`#>|]+", " ", text)
     return len([word for word in text.split() if re.search(r"\w", word)])
+
+
+def plain(text: str) -> str:
+    """Words only, in lower case: no backticks, stars, hyphens or full stops."""
+    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", text.lower()).split())
+
+
+def answers_in(text: str) -> list[int]:
+    """How many words there are under each question. Questions are numbered and in bold."""
+    parts = re.split(r"^\*\*\d+\..*?\*\*", text, flags=re.M | re.S)
+    return [words(part) for part in parts[1:]] or [words(re.sub(r"^#.*$", "", text, flags=re.M))]
+
+
+def check_reflection(report: Report, path: Path, least: int) -> None:
+    written = answers_in(read(path) or "")
+    empty = [str(number) for number, count in enumerate(written, start=1) if count < 8]
+    if sum(written) == 0 or len(empty) == len(written):
+        report.todo("answer the three questions. Two sentences for each one is enough")
+    elif empty:
+        report.todo(f"still to answer: question {' and '.join(empty)}")
+    elif sum(written) < least:
+        report.todo(f"{sum(written)} words so far. Say a little more")
+    else:
+        report.ok(f"every question has an answer, {sum(written)} words in all")
+
+
+def section_after(text: str, label: str) -> str:
+    """What stands after a label in bold, on the same line or below it, up to the next label or heading."""
+    found = re.search(rf"\*\*{re.escape(label)}:?\*\*:?(.*?)(?=^\*\*[^*\n]+\*\*|^#|\Z)", text, flags=re.M | re.S | re.I)
+    return found[1].strip() if found else ""
 
 
 def table_rows(text: str) -> list[list[str]]:
@@ -119,6 +176,28 @@ def minutes(value: object) -> int | None:
     if match[3] == "a" and hour == 12:
         hour = 0
     return hour * 60 + minute if hour < 25 and minute < 60 else None
+
+
+def times_in(text: str) -> list[int]:
+    """Every time of day in a text, in order: 15:00, 3 pm, 9 to 11 am, 11 o'clock, noon."""
+    text = re.sub(r"\bnoon\b|\bmidday\b", "12:00", text.lower())
+    found = re.findall(
+        r"(?<![\d£.:])(?<!\b[a-z]-)(\d{1,2})(?:(?:[:.h](\d{2}))|(?=\s*(?:a\.?m|p\.?m|o'clock|to\s|-|–|—|$)))\s*([ap])?(?:\.?m\b\.?)?(?!\d)", text)
+    times = [(int(hour), int(minute or 0), half) for hour, minute, half in found if int(hour) < 25 and int(minute or 0) < 60]
+    halves = [half for _, _, half in times]
+    values = []
+    for index, (hour, minute, half) in enumerate(times):
+        half = half or next((later for later in halves[index:] if later), "") if hour < 12 and minute == 0 else half
+        hour += 12 if half == "p" and hour < 12 else 0
+        values.append((0 if half == "a" and hour == 12 else hour) * 60 + minute)
+    return values
+
+
+def clauses(text: str) -> list[str]:
+    """The parts of a sentence, so that a "no" in one part does not count for another."""
+    text = re.sub(r"\b(?:instead of|rather than|and not)\b", "; not", text)
+    parts = re.split(r"[.;:!?,()]+(?:\s|$)|\s\(|\s[-–—]+\s|\b(?:but|however|although|though|because)\b", text)
+    return [part.strip() for part in parts if part.strip()]
 
 
 def short(value: object, limit: int = 44) -> str:

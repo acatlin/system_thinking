@@ -51,10 +51,10 @@
   <blockquote>
     <p>Customers keep phoning to ask whether their bike is ready. It is driving us mad. Please build a page where they can type in their job number and see the status of their repair, so that they stop calling.</p>
   </blockquote>
-  <p>The agent builds a tidy page in about 80 seconds. It does what Odile asked. Now look at last week, when the phone rang 64 times. <strong>How many of those calls would the page have stopped?</strong> Make a guess before you read on.</p>
+  <p>The agent builds a tidy page in about two minutes. It does what Odile asked. Now look at last week, when the phone rang 64 times. <strong>How many of those calls would the page have stopped?</strong> Make a guess before you read on.</p>
   <div class="table-wrap">
     <table>
-      <caption>Why 64 customers phoned last week</caption>
+      <caption>Why the phone rang 64 times last week</caption>
       <thead><tr><th scope="col">What was true when they phoned</th><th scope="col">Calls</th><th scope="col">Would the page have stopped the call?</th></tr></thead>
       <tbody>
         <tr><th scope="row">The bike was late, or was going to be, and nobody had told them</th><td>43</td><td>No. The page says <q>waiting</q>, and they knew that</td></tr>
@@ -97,14 +97,14 @@
     </div>
     <figcaption>One day of work at Spokewell. The names for this are a <em>stock</em> (the pile) and its two <em>flows</em>.</figcaption>
   </figure>
-  <p>Nobody would notice a gap like that in a day. After eight weeks there are 20 more bikes on the floor.</p>
-  <p>It sounds obvious, and it is easy to get wrong. Researchers asked students at MIT’s business school to draw the level in a bathtub, given how fast the water ran in and out. Their average score on the simplest version was 77%. On a slightly harder one it was 48%.<span class="snref"></span><span class="sidenote">Booth Sweeney and Sterman, <a href="https://web.mit.edu/jsterman/www/Bathtub.pdf">Bathtub Dynamics</a> (2000).</span></p>
+  <p>Nobody would notice a gap like that in a day. After eight weeks there are 20 more bikes on the floor, and not 12, because the gap itself grows.</p>
+  <p>It sounds obvious, and it is easy to get wrong. Researchers told students at MIT’s business school how fast a bathtub, or a bank account, filled and emptied, and asked them to draw the level. Their average score on the simplest version was 77%. On a harder one it was 48%.<span class="snref"></span><span class="sidenote">Booth Sweeney and Sterman, <a href="https://web.mit.edu/jsterman/www/Bathtub.pdf">Bathtub Dynamics</a> (2000).</span></p>
 
   <h2 id="draw">Draw the loop</h2>
   <p>Write down the things that change, and join them with arrows. Give each arrow a sign:</p>
   <ul>
-    <li><strong>+</strong> means the same direction. When this goes up, that goes up too.</li>
-    <li><strong>−</strong> means the opposite direction. When this goes up, that goes down.</li>
+    <li><strong>+</strong> means the same direction. More of this leads to more of that than there would have been.</li>
+    <li><strong>−</strong> means the opposite direction. More of this leads to less of that than there would have been.</li>
   </ul>
   <figure>
     <div class="figure-scroll">
@@ -192,7 +192,7 @@
   <p>The last row has a name: <a href="toolkit.html#failure-demand">failure demand</a>, or <q>demand caused by a failure to do something or do something right for the customer</q>.<span class="snref"></span><span class="sidenote">The term is John Seddon’s. See <a href="https://beyondcommandandcontrol.com/failure-demand/">Vanguard’s explanation</a>. Vanguard sells advice on this subject, so treat its figures as its own.</span> It is work that exists only because something went wrong earlier. An agent that answers it faster makes it cheaper to keep.</p>
 
   <h2 id="ladder">Where to push</h2>
-  <p>You could change a loop in several places, and some of them work much better than others. We sort them onto a <a href="toolkit.html#ladder">ladder</a> with four rungs. Higher rungs change more.<span class="snref"></span><span class="sidenote">This is our short version. Donella Meadows’ <a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/">original list</a> has twelve places, and it is worth your time.</span></p>
+  <p>You could change a loop in several places, and some of them work much better than others. We sort them onto a <a href="toolkit.html#ladder">ladder</a> with four rungs. As a rule, the higher ones change more, and people resist them more.<span class="snref"></span><span class="sidenote">This is our short version. Donella Meadows’ <a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/">original list</a> has twelve places, and it is worth your time.</span></p>
   <div class="table-wrap roomy">
     <table>
       <caption>The ladder, from the lowest rung to the highest</caption>
@@ -226,7 +226,7 @@
         { "text": "Use the large model where you used the small one.", "answer": "numbers", "why": "More power for the same job, with the same desk. It can help, and it can hide a desk that needs work." },
         { "text": "Only the lead agent may change the file of decisions.", "answer": "rules", "why": "It changes who may do what." },
         { "text": "Count the customers who solved their problem, and stop counting the tickets that were closed.", "answer": "goal", "why": "What you count is what everyone works towards, and that includes the agents." },
-        { "text": "When a price changes, the page that the agent reads changes on the same day.", "answer": "information", "why": "The right news now reaches the right place, at the right time." },
+        { "text": "Put the number of open questions on a screen that the whole team walks past.", "answer": "information", "why": "Nothing else has changed, but now everybody sees the pile while it is still small." },
         { "text": "A person has to approve any refund over £50.", "answer": "rules", "why": "It limits what the agent may do alone." },
         { "text": "Let the agent try five times, and not three, before it gives up.", "answer": "numbers", "why": "The same attempt, more often. If nothing new reaches the agent in between, expect the same result." }
       ]
@@ -252,7 +252,7 @@
             <tr data-change="page"><th scope="row">Build the status page</th><td>98</td><td>113</td><td>177</td></tr>
             <tr data-change="mechanic"><th scope="row">Hire a third mechanic for two weeks</th><td>0</td><td>108</td><td>0</td></tr>
             <tr data-change="tell"><th scope="row">Tell customers before they ask</th><td>26</td><td>51</td><td>0</td></tr>
-            <tr data-change="promise"><th scope="row">Promise eight days, not three</th><td>31</td><td>78</td><td>0</td></tr>
+            <tr data-change="promise"><th scope="row">Promise a day that the plan can keep</th><td>31</td><td>78</td><td>0</td></tr>
           </tbody>
         </table>
       </div>
@@ -261,18 +261,19 @@
 
   <p>What to notice:</p>
   <ul>
-    <li><strong>Faster calls buy two days.</strong> The loop still runs, and the shop fills up all the same.</li>
-    <li><strong>The status page makes it worse.</strong> It is on a good rung, and it pushes the wrong way. The mechanics have to keep it up to date, so it takes time from the one place that has none to spare.</li>
+    <li><strong>Faster calls buy two days.</strong> The loop still runs, so the shop is full two days later than if you change nothing.</li>
+    <li><strong>The status page makes it worse.</strong> It is on a good rung, and it pushes the wrong way. The mechanics have to keep it up to date, and here that takes four minutes for each bike. That time comes from the one place that has none to spare.</li>
     <li><strong>The third mechanic works, until the next busy fortnight.</strong> Relief like that is worth paying for if you use it to change the loop.</li>
     <li><strong>Telling customers first cuts a link.</strong> A late bike no longer makes a call, so the pile shrinks by itself.</li>
   </ul>
-  <p><strong>How far can you trust this?</strong> It is a sketch, and every number in it is invented. We checked how much it depends on our guesses. If the status page took no time at all to keep up, the shop would still fill up. If more than about a third of the customers who were told phoned all the same, telling them first would stop working. The model also leaves out customers who give up and go to another shop.</p>
+  <p><strong>How far can you trust this?</strong> It is a sketch, and every number in it is invented. We checked how much it depends on our guesses. If the status page took less than about a minute and a half for each bike, it would be a little better than doing nothing, and the shop would still fill up. If more than about a third of the customers who were told phoned all the same, telling them first would stop working. The model also leaves out customers who give up and go to another shop.</p>
 
   <div class="reveal" id="loop-own" data-min-chars="80">
     <h3>Think first: a loop of your own</h3>
     <p>Choose a problem in your own work that you have fixed more than once. Write its links, one on each line, like this: <q>late bikes → calls (+)</q>. Then write R or B.</p>
     <label for="loop-own-text">Your loop</label>
     <textarea id="loop-own-text"></textarea>
+    <p class="reveal-hint" hidden>Write two or three links first. Then the button opens six questions.</p>
     <button class="button secondary" type="button" data-reveal hidden>Check it with six questions</button>
     <div class="reveal-answer">
       <ol>

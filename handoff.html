@@ -47,13 +47,13 @@
   </div>
 
   <h2 id="split">Start with one agent</h2>
-  <p>One agent sees the whole job, so its parts tend to agree. Split the work only when you have a reason. There are three good ones:</p>
+  <p>One agent sees the whole job, so its parts tend to agree. Split the work only when you have a reason. We use these three:</p>
   <ul>
     <li><strong>The job does not fit on one desk.</strong> There is too much to read, and the important line gets lost.</li>
     <li><strong>The parts really are independent.</strong> Nothing that one agent decides matters to another.</li>
     <li><strong>You want fresh eyes.</strong> An agent that did not do the work can check it without defending it.</li>
   </ul>
-  <p><q>It would be faster</q> is not on the list. It may be true, and you pay for it. Anthropic reports that designs with several agents <q>typically use 3-10x more tokens</q> for the same task. Its advice is to <q>start with the simplest approach that works, and add complexity only when evidence supports it</q>.<span class="snref"></span><span class="sidenote"><a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">Building multi-agent systems: when and how to use them</a> (January 2026). Agents are billed by the <em>token</em>, a piece of a word.</span> A team from Google Research and MIT compared one agent with several, in 260 set-ups. On a task that divides well, several agents did up to 81% better. On a task where each step depends on the one before, they did up to 70% worse.<span class="snref"></span><span class="sidenote"><a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a> (December 2025, revised April 2026). It is a preprint, and its results come from test tasks and not from real customers.</span></p>
+  <p><q>It would be faster</q> is not on the list, and it is often not even true. Anthropic reports that systems with several agents <q>often take longer overall than single-agent systems</q>, and that they <q>typically use 3-10x more tokens</q> for the same task. Its advice is to <q>start with the simplest approach that works, and add complexity only when evidence supports it</q>.<span class="snref"></span><span class="sidenote"><a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">Building multi-agent systems: when and how to use them</a> (January 2026). Agents are billed by the <em>token</em>, a piece of a word.</span> A team from Google Research and MIT compared one agent with several, in 260 set-ups. On a task that divides well, several agents did up to 81% better. On a task where each step depends on the one before, they did up to 70% worse.<span class="snref"></span><span class="sidenote"><a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a> (December 2025, revised April 2026). It is a preprint, and its results come from test tasks and not from real customers.</span></p>
 
   <section class="sorter" aria-labelledby="sorter-split-title">
     <h3 id="sorter-split-title">Practice: one agent or several?</h3>
@@ -90,7 +90,7 @@
       <li><q>Crossed messages</q></li>
       <li><q>Stop swapping; report which list you use</q></li>
     </ul>
-    <p>It took them 27 messages. In the end their files agreed. They had taken half as long again as three agents who never spoke, and cost a third more. All of it went on a decision that one person could have made before they started. That was a single run, so take it as a story and not as a measurement.</p>
+    <p>It took them 27 messages. In the end their files agreed. They had taken 50% longer than three agents who never spoke, and cost a third more. All of it went on a decision that one person could have made before they started. That was a single run, so take it as a story and not as a measurement.</p>
   </div>
 
   <h2 id="once">Decide once, then hand out</h2>
@@ -128,7 +128,7 @@
   </ol>
 
   <h2 id="five-parts">The five parts of a handoff</h2>
-  <p>A helper starts with an empty desk. Claude Code’s manual says so: each one <q>starts with a fresh, isolated context window. It doesn’t see your conversation history</q>.<span class="snref"></span><span class="sidenote"><a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents</a>. A <em>subagent</em> is a helper that your agent starts for one job.</span> The handoff is everything that it knows. It has five parts:</p>
+  <p>A helper starts with an empty desk. Claude Code’s manual says so: each one <q>starts with a fresh, isolated context window. It doesn’t see your conversation history</q>.<span class="snref"></span><span class="sidenote"><a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents</a>. A <em>subagent</em> is a helper that your agent starts for one job. One kind, a <em>fork</em>, does start with your whole conversation. The practice kit switches it off.</span> Apart from the project’s own instruction files, the handoff is everything that it knows. It has five parts:</p>
   <div class="table-wrap">
     <table>
       <caption>A handoff, with Spokewell’s texts as the example</caption>
@@ -138,7 +138,7 @@
         <tr><th scope="row">What you are given</th><td>Which files? Which one is right if two disagree?</td><td><code>jobs.csv</code> and <code>workshop-plan.csv</code>. The plan is right about days</td></tr>
         <tr><th scope="row">What you may not decide</th><td>What is already settled? What if you disagree?</td><td>The days. If one looks wrong, report it and do not change it</td></tr>
         <tr><th scope="row">What to hand back</th><td>Which file, in which shape?</td><td><code>messages.csv</code>, with the columns job, day and text</td></tr>
-        <tr><th scope="row">How you know it is done</th><td>Which check says pass or fail?</td><td>Each bike that the plan puts after its promised day has exactly one text</td></tr>
+        <tr><th scope="row">How you know it is done</th><td>Which check says pass or fail?</td><td>Each bike that the plan puts after its promised day has exactly one row, with the plan’s day, and no other bike has one</td></tr>
       </tbody>
     </table>
   </div>
@@ -161,7 +161,7 @@ What you may not decide: the days. Use only days from the plan. If one looks wro
 
 What to hand back: messages.csv, with the columns job, day and text. No text is longer than 30 words.
 
-How you know it is done: each bike that the plan puts after its promised day has exactly one row.</pre>
+How you know it is done: each bike that the plan puts after its promised day has exactly one row, with the plan’s day, and no other bike has one.</pre>
     </div>
   </div>
 
@@ -205,6 +205,7 @@ Use 200 words or fewer.
     <p>The helper that writes the texts comes back and says: <q>Done. The day for job J431 looked wrong, so I corrected it in my file.</q> What was missing from its handoff, and what happens next?</p>
     <label for="handoff-report-text">Your answer</label>
     <textarea id="handoff-report-text"></textarea>
+    <p class="reveal-hint" hidden>Write a sentence or two first. Then the button opens our answer.</p>
     <button class="button secondary" type="button" data-reveal hidden>Compare with ours</button>
     <div class="reveal-answer">
       <p>The third part was missing: <em>what you may not decide</em>. The handoff did not say that the days were settled, or what to do about a day that looks wrong.</p>

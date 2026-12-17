@@ -10,9 +10,13 @@ It needs Python 3.10 or later and nothing else. It never changes your files.
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 if sys.version_info < (3, 10):
     sys.exit("This checker needs Python 3.10 or later. You have " + sys.version.split()[0] + ".")
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from checks import a1, a2, a3, report  # noqa: E402
 

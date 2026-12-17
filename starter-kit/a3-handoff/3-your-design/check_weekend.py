@@ -1,7 +1,8 @@
 """Check the weekend. Your agents can run this themselves:
 
     python check_weekend.py decisions     is decisions.csv complete, and does it break a rule?
-    python check_weekend.py files         do the three files in out/ agree, and does one break a rule?
+    python check_weekend.py files         do the three files in out/ agree, does one break a rule,
+                                          and does each message say its own pitch and time?
 
 It ends with "PASS" or "FAIL". It never changes a file.
 """

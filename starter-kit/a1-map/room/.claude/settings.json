@@ -5,6 +5,7 @@
     "/home/*/.claude/CLAUDE.md"
   ],
   "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
     "deny": [
       "ListAgents",
       "SendMessage"

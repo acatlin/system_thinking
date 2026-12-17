@@ -3,7 +3,8 @@
     python a1-map/ask.py         show the questions, and how many you have left
     python a1-map/ask.py 7       ask question 7
 
-Each answer is saved in a1-map/work/questions-asked.md. Asking the same question again is free.
+Ask one question at a time. Each answer is saved in a1-map/work/questions-asked.md.
+Asking the same question again is free.
 """
 from __future__ import annotations
 
@@ -46,13 +47,17 @@ QUESTIONS = [
 ]
 
 
+def questions(number: int) -> str:
+    return f"{number} question{'' if number == 1 else 's'}"
+
+
 def asked_already() -> list[int]:
-    text = NOTES.read_text(encoding="utf-8") if NOTES.exists() else ""
+    text = NOTES.read_text(encoding="utf-8-sig", errors="replace") if NOTES.exists() else ""
     return [int(number) for number in re.findall(r"^\*\*(\d+)\. ", text, flags=re.M)]
 
 
 def show_menu(asked: list[int]) -> None:
-    print(f"You have {max(0, LIMIT - len(asked))} of {LIMIT} questions left.")
+    print(f"You have {questions(max(0, LIMIT - len(asked)))} left, of {LIMIT}.")
     person = ""
     for number, (who, question, _) in enumerate(QUESTIONS, start=1):
         if who != person:
@@ -72,6 +77,9 @@ def main() -> int:
     if len(sys.argv) < 2:
         show_menu(asked)
         return 0
+    if len(sys.argv) > 2:
+        print(f"One question at a time, please. Nothing has been asked, and you still have {questions(LIMIT - len(asked))} left.")
+        return 2
     if not sys.argv[1].isdigit() or not 1 <= int(sys.argv[1]) <= len(QUESTIONS):
         print(f"Choose a number from 1 to {len(QUESTIONS)}.")
         return 2
@@ -89,7 +97,7 @@ def main() -> int:
             notes.write(f"\n**{number}. {who}: {question}**\n\n> {answer}\n")
         asked.append(number)
     print(f"{who}: \"{answer}\"")
-    print(f"\nSaved in a1-map/work/questions-asked.md. You have {LIMIT - len(asked)} questions left.")
+    print(f"\nSaved in a1-map/work/questions-asked.md. You have {questions(LIMIT - len(asked))} left.")
     return 0
 
 

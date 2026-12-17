@@ -82,8 +82,8 @@ export const CHANGES: readonly Change[] = [
     id: "page",
     name: "Build the status page",
     rung: "information",
-    assumes: "Nobody phones about a bike that is ready. The mechanics spend four minutes on each bike to keep the page true.",
-    why: "A high rung, pushed the wrong way. The page stops the few calls about ready bikes, and it takes more time from the bench than it gives back.",
+    assumes: "Nobody phones about a bike that is ready. The mechanics spend four minutes on each bike to keep the page up to date.",
+    why: "A good rung, pushed the wrong way. The page stops the few calls about ready bikes, and it takes more time from the bench than it gives back. Below about a minute and a half for each bike it would help a little, and the shop would still fill up.",
   },
   {
     id: "mechanic",
@@ -101,9 +101,9 @@ export const CHANGES: readonly Change[] = [
   },
   {
     id: "promise",
-    name: "Promise eight days, not three",
+    name: "Promise a day that the plan can keep",
     rung: "rules",
-    assumes: "The same work, with a promise that the shop can keep. The model leaves out customers who will not wait eight days.",
+    assumes: "The shop promises eight days and not three. The work stays the same. The model leaves out customers who will not wait eight days.",
     why: "A bike is late only when it breaks a promise. A promise that the shop can keep makes fewer late bikes, and so fewer calls.",
   },
 ];

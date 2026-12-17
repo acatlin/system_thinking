@@ -6,6 +6,7 @@
 
 What it checks: the FACT line of a draft must be a line of desk-next/facts.md, word for word.
 If it is not, the agent is told at once, in the same session, before anybody sends the draft.
+When no line answers the guest, "FACT: not known" passes too, so that the agent never has to make a fact up.
 
 It works with Claude Code, which can run a command after each file it writes (a "hook").
 With another agent, add this sentence to your request instead:
@@ -27,15 +28,17 @@ BAD_DRAFT = "ANSWER: A breakfast basket costs £6.\nFACT: A breakfast basket cos
 
 
 def tidy(line: str) -> str:
-    line = re.sub(r"[*_`\"]", "", line).strip().lstrip("-").strip().rstrip(".")
+    """Leave out what does not change a fact: marks, capitals, and the shape of quotation marks and dashes."""
+    line = re.sub("[\u2018\u2019]", "'", re.sub("[\u2010-\u2015\u2212]", "-", line))
+    line = re.sub("[*_`\"\u201c\u201d]", "", line).strip().lstrip("-").strip().rstrip(".")
     return re.sub(r"\s+", " ", line).casefold()
 
 
 def facts() -> list[str]:
     if not FACTS.exists():
         return []
-    lines = FACTS.read_text(encoding="utf-8-sig").splitlines()
-    return [line.strip() for line in lines if re.match(r"\s*-\s*\S.*:", line)]
+    lines = FACTS.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    return [line.strip() for line in lines if re.match(r"\s*(?:[-*]\s+)?[^#\s*].*:\s*\S", line)]
 
 
 def problem_with(draft: str, name: str) -> str:
@@ -43,11 +46,12 @@ def problem_with(draft: str, name: str) -> str:
     known = facts()
     if not known:
         return "AUTOMATIC CHECK: desk-next/facts.md is missing or has no lines such as '- dogs: Meadow field only'."
-    match = re.search(r"^\**FACT:?\**:?\s*(.+)$", draft, flags=re.M)
+    otherwise = 'If no line there answers the guest, write "FACT: not known", and an ANSWER that says a person will reply.'
+    match = re.search(r"^\**FACT:?\**:?[ \t]*(\S.*)$", draft, flags=re.M | re.I)
     if not match:
-        return f"AUTOMATIC CHECK: {name} has no line that starts with FACT:. Add one, copied from facts.md."
+        return f"AUTOMATIC CHECK: {name} has no line that starts with FACT:. Add one, copied from facts.md.\n{otherwise}"
     quoted = tidy(match[1])
-    if len(quoted) >= 8 and any(quoted in tidy(fact) for fact in known):
+    if quoted.startswith("not known") or (len(quoted) >= 8 and any(quoted in tidy(fact) for fact in known)):
         return ""
     near = difflib.get_close_matches(quoted, [tidy(fact) for fact in known], n=1, cutoff=0.0)
     nearest = next((fact for fact in known if near and tidy(fact) == near[0]), known[0])
@@ -56,7 +60,7 @@ def problem_with(draft: str, name: str) -> str:
         f"  Its FACT line says:            {match[1].strip()}\n"
         f"  That is not in facts.md.\n"
         f"  The nearest line there is:     {nearest}\n"
-        "Correct the FACT line, the ANSWER line and the reply, so that all three agree with facts.md."
+        f"Correct the FACT line, the ANSWER line and the reply, so that all three agree with facts.md.\n{otherwise}"
     )
 
 
@@ -69,7 +73,7 @@ def hook() -> int:
         return 0
     if path.parent.name != "out" or path.suffix != ".md" or not path.exists():
         return 0
-    message = problem_with(path.read_text(encoding="utf-8-sig"), f"out/{path.name}")
+    message = problem_with(path.read_text(encoding="utf-8-sig", errors="replace"), f"out/{path.name}")
     if message:
         print(message, file=sys.stderr)
         return 2
@@ -77,7 +81,11 @@ def hook() -> int:
 
 
 def switch(on: bool) -> int:
-    settings = json.loads(SETTINGS.read_text(encoding="utf-8")) if SETTINGS.exists() else {}
+    try:
+        settings = json.loads(SETTINGS.read_text(encoding="utf-8-sig")) if SETTINGS.exists() else {}
+    except json.JSONDecodeError:
+        print("desk-next/.claude/settings.json is damaged. Copy it again from the kit, and then try once more.")
+        return 1
     settings.pop("hooks", None)
     if on:
         command = {"type": "command", "command": sys.executable, "args": ["-X", "utf8", str(HERE), "hook"]}
@@ -107,7 +115,7 @@ def main() -> int:
         return 0
     if command == "file" and len(sys.argv) > 2:
         path = DESK / sys.argv[2] if not Path(sys.argv[2]).exists() else Path(sys.argv[2])
-        message = problem_with(path.read_text(encoding="utf-8-sig"), path.name) if path.exists() else f"{path} is not there."
+        message = problem_with(path.read_text(encoding="utf-8-sig", errors="replace"), path.name) if path.exists() else f"{path} is not there."
         print(message or f"AUTOMATIC CHECK: {path.name} passes.")
         return 1 if message else 0
     print(__doc__)
