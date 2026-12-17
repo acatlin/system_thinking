@@ -275,6 +275,19 @@ describe("the kit's checkers", () => {
     });
   });
 
+  it("a2: the change test finds the new price on any page of the new desk", { skip: needsPython }, () => {
+    for (const page of ["CLAUDE.md", "facts.md", "prices.md"]) {
+      withCopy((kit) => {
+        const desk = join(kit, "a2-loop/desk-next");
+        mkdirSync(join(desk, "out"));
+        writeFileSync(join(desk, "CLAUDE.md"), "Answer each email from the pages in this folder.\n");
+        writeFileSync(join(desk, page), "The breakfast basket is £8 each.\n");
+        writeFileSync(join(desk, "out/02.md"), "ANSWER: A basket costs £8.\nFACT: The breakfast basket is £8 each.\n");
+        assert.match(run(kit, "check.py", "a2").output, /\[ok\]\s+one change, and the next reply is right/u, page);
+      });
+    }
+  });
+
   it("a2: a reply that the checker cannot judge goes to a person", { skip: needsPython }, () => {
     withCopy((kit) => {
       mkdirSync(join(kit, "a2-loop/desk-now/out"));
