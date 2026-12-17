@@ -1,0 +1,12 @@
+{
+  "root": true,
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "long-title": "off",
+    "no-inline-style": "error",
+    "require-sri": "off",
+    "no-trailing-whitespace": "off",
+    "prefer-native-element": "error",
+    "heading-level": ["error", { "allowMultipleH1": false }]
+  }
+}

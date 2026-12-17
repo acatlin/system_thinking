@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignments · Systems Thinking for Agentic Work</title>
+<meta name="description" content="Three hands-on assignments on one small campsite: map the context (45 minutes), find the loop (90 minutes), design the handoff (3 hours). With a kit, a checker and the marks.">
+<link rel="stylesheet" href="assets/css/course.css">
+<script src="assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Systems Thinking <span>for Agentic Work</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="map.html">1. Map</a></li>
+        <li><a href="loop.html">2. Loop</a></li>
+        <li><a href="handoff.html">3. Handoff</a></li>
+        <li><a href="assignments.html" aria-current="true">Assignments</a></li>
+        <li><a href="toolkit.html">Toolkit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <p class="eyebrow">Assignments · 45 minutes, 90 minutes, 3 hours</p>
+  <h1>Three assignments, one campsite</h1>
+  <p class="lede">Quillbrook is a small campsite with a busy summer. You help its owner three times. Each job is bigger than the last, and each one uses one more move.</p>
+
+  <div class="table-wrap roomy">
+    <table>
+      <caption>The three at a glance</caption>
+      <thead><tr><th scope="col">Assignment</th><th scope="col">The job</th><th scope="col">Time</th><th scope="col">Read first</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#a1">1. Map the context</a></th><td>One message for the guests who arrive on Friday</td><td>45 minutes</td><td><a href="map.html">Map</a></td></tr>
+        <tr><th scope="row"><a href="#a2">2. Find the loop</a></th><td>An agent that answers emails, with more rules every week, and more wrong replies than at the start</td><td>90 minutes</td><td><a href="loop.html">Loop</a></td></tr>
+        <tr><th scope="row"><a href="#a3">3. Design the handoff</a></th><td>One weekend, 24 bookings, and three files that have to agree</td><td>3 hours</td><td><a href="handoff.html">Handoff</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Do them in order. Each one uses something from the one before. The times are for somebody who reads English easily and has used a terminal. If one of those is new to you, plan half as long again. Quillbrook, its staff, its guests and its numbers are invented.</p>
+
+  <h2 id="kit">Set up the kit</h2>
+  <p><a class="button" href="downloads/system-thinking-kit.zip">Download the kit</a></p>
+  <p>It is one folder for all three assignments. You do not have to write any code. You need two things on your computer:</p>
+  <ul>
+    <li><strong>An agent that can read and write files in a folder.</strong> The steps show commands for <a href="https://code.claude.com/docs/en/overview">Claude Code</a>, version 2.1.257 or later. Any similar agent works.</li>
+    <li><strong>Python 3.10 or later</strong>, from <a href="https://www.python.org/downloads/">python.org</a>. Only the checker and three small tools use it.</li>
+  </ul>
+  <ol class="steps">
+    <li><h3>Unzip the kit</h3>Put the folder somewhere that you can find again, and open it until you see <code>check.py</code>. Some programs put a folder inside a folder.</li>
+    <li><h3>Open a terminal in that folder</h3>On Windows, right-click the folder and choose <q>Open in Terminal</q>. On a Mac, open Terminal, type <code>cd</code> and a space, drag the folder onto the window, and press Enter.</li>
+    <li><h3>Run the checker</h3>Type <code>python check.py a1</code>. On a Mac or on Linux, type <code>python3</code> instead of <code>python</code>. It should list what there is to do.</li>
+    <li><h3>Read <code>README.md</code></h3>It says how to run an agent in a folder, and what to do if you get stuck.</li>
+  </ol>
+  <p>If you pay for your agent by use, plan for a few dollars. Our own runs of every step in the three assignments cost about $2 in all.<span class="snref"></span><span class="sidenote">Claude Code in December 2026, with the Sonnet model at low effort, when every step worked at the first try. A larger model cost two to three times as much.</span></p>
+
+  <h2 id="help">What to do yourself</h2>
+  <p>The steps tell you when to give work to an agent. Keep the rest for yourself: the maps, the loops, the choices and the reflections. They are what you are here to practise, and they carry most of the marks. An agent may argue with your map. It should not draw it for you.</p>
+  <p>The checker tells you about facts. It cannot see how you think, so a clean result is not a full mark. The marks come from the tables below.</p>
+
+  <h2 id="a1">Assignment 1: map the context</h2>
+  <p><strong>45 minutes.</strong> The owner wants one message for the guests who arrive on Friday, and the same ten answers in a small data file. All the papers are in one folder. Some are old, some disagree, and some things are not in any paper.</p>
+  <ol>
+    <li>Let an agent do the job with all the papers, and look hard at what it hands over.</li>
+    <li>Draw the map: ten facts, the best source for each, its state, and whether to use or ask. Four of them are done for you.</li>
+    <li>Ask the staff. You have five questions, so choose them well.</li>
+    <li>Set the desk: one page, at most 250 words, with a source for each fact.</li>
+    <li>Run the agent again at your desk, and compare the two runs.</li>
+    <li>Look back, in about 100 words.</li>
+  </ol>
+  <p><strong>Hand in:</strong> your <code>a1-map</code> folder as a zip file.</p>
+  <div class="table-wrap">
+    <table id="rubric-a1">
+      <caption>How assignment 1 is marked: 100 marks</caption>
+      <thead><tr><th scope="col">What we look at</th><th scope="col">Marks</th><th scope="col">What full marks look like</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The map</th><td>30</td><td>Each row names the paper or the person you would trust, and the right state. Row 11, the one that the request forgot, is something that a guest would really want to know.</td></tr>
+        <tr><th scope="row">The questions</th><td>15</td><td>You asked where no paper could settle the matter, and each question follows from a row in your map.</td></tr>
+        <tr><th scope="row">The desk</th><td>25</td><td>Every fact is current and has a source. Nothing is private, nothing is there that the agent does not need, and it says what to do when an answer is missing.</td></tr>
+        <tr><th scope="row">The result</th><td>15</td><td>The second run is right, and a tired guest could act on the message.</td></tr>
+        <tr><th scope="row">The reflection</th><td>15</td><td>It says where the agent’s doubts ended up, which question was worth most, and what the agent can no longer notice.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a2">Assignment 2: find the loop</h2>
+  <p><strong>90 minutes.</strong> An agent helps to answer about 60 emails a week. Whenever a reply is wrong, somebody adds a rule to its instructions. After twelve weeks there are 45 rules, and more wrong replies than at the start. You have every wrong reply on record. Find out why, and change the cause.</p>
+  <ol>
+    <li>Measure the desk as it is: eight emails, eight replies.</li>
+    <li>Go down the iceberg, with rows from the records as evidence.</li>
+    <li>Draw the loops. There are at least two.</li>
+    <li>List three changes, say which rung each one is on, and choose one.</li>
+    <li>Build the new desk.</li>
+    <li>Run it. Then a price changes: how many edits does it take?</li>
+    <li>Look back, in about 150 words.</li>
+  </ol>
+  <p><strong>Hand in:</strong> your <code>a2-loop</code> folder as a zip file.</p>
+  <div class="table-wrap">
+    <table id="rubric-a2">
+      <caption>How assignment 2 is marked: 100 marks</caption>
+      <thead><tr><th scope="col">What we look at</th><th scope="col">Marks</th><th scope="col">What full marks look like</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The iceberg</th><td>20</td><td>Each level explains the one above it. The pattern says what got better, what got worse and when it turned, with rows from the history.</td></tr>
+        <tr><th scope="row">The loops</th><td>25</td><td>Both loops close and have the right label. The slow loop has its delay. The evidence really supports each link.</td></tr>
+        <tr><th scope="row">The choice</th><td>20</td><td>Three changes that really differ, on at least two rungs. You say what your choice does to a loop, and what would show that you were wrong.</td></tr>
+        <tr><th scope="row">The new desk</th><td>20</td><td>All eight replies are right, each fact has one home, and the new price took one edit.</td></tr>
+        <tr><th scope="row">The reflection</th><td>15</td><td>It names the link that you cut, says how you know, and finds a pile like this in your own work.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="a3">Assignment 3: design the handoff</h2>
+  <p><strong>3 hours.</strong> Twenty-four bookings arrive for the Midsummer weekend. The owner needs a message for each guest, a sheet for the warden at the gate, and the boards for three fields. You do the job three ways: with one agent, with three separate agents, and with a design of your own. Then you say which one the campsite should use.</p>
+  <ol>
+    <li>One agent does everything.</li>
+    <li>Three agents do one file each, and nobody has planned how the files fit together.</li>
+    <li>Map the decisions that the files share.</li>
+    <li>Write a plan for a lead agent, and three handoffs. A fourth one is there as an example.</li>
+    <li>Run your design, and read some of the result yourself.</li>
+    <li>Carry a late change through all the files.</li>
+    <li>Compare the three ways with your own numbers, and advise the owner in 200 to 300 words.</li>
+  </ol>
+  <p>There is no right answer that you have to guess. Your own design does not have to win.</p>
+  <p><strong>Hand in:</strong> your <code>a3-handoff</code> folder as a zip file.</p>
+  <div class="table-wrap">
+    <table id="rubric-a3">
+      <caption>How assignment 3 is marked: 100 marks</caption>
+      <thead><tr><th scope="col">What we look at</th><th scope="col">Marks</th><th scope="col">What full marks look like</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The decision map</th><td>15</td><td>It finds the decisions that the files share, and not only the files. It says what a guest would notice if two agents decided separately.</td></tr>
+        <tr><th scope="row">The plan and the handoffs</th><td>30</td><td>Each decision is made once. Every handoff could be followed by a stranger. Checks come before the next step, and the plan says when a person steps in.</td></tr>
+        <tr><th scope="row">The evidence</th><td>20</td><td>All three ways were run and measured. The late change reached every file.</td></tr>
+        <tr><th scope="row">Your own eyes</th><td>10</td><td>You read some of the messages and the notes yourself, and you say what you found that no script could see.</td></tr>
+        <tr><th scope="row">The advice</th><td>25</td><td>It follows from your own numbers, counts the cost, and says what would have to change for you to advise a different way.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a href="handoff.html"><span>Back</span>3. Design the handoff</a>
+    <a class="next" href="toolkit.html"><span>Next</span>The toolkit</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Systems Thinking for Agentic Work: a short course for people who build with AI agents.</p>
+    <p>The shops, campsites, people and numbers in the examples are invented. Sources are linked where they are used, and listed in the <a href="toolkit.html#sources">toolkit</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+name: External link check
+
+# External sites move and disappear. This runs weekly and by hand; it does not
+# block pull requests, because a third party's outage is not our regression.
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check every external link on the site
+        run: npm run check:links

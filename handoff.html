@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Design the handoff · Systems Thinking for Agentic Work</title>
+<meta name="description" content="Decide whether to split a job between agents, find the decisions that the parts share, and write a handoff in five parts that a stranger could follow. With a checker for your own handoffs.">
+<link rel="stylesheet" href="assets/css/course.css">
+<script src="assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Systems Thinking <span>for Agentic Work</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="map.html">1. Map</a></li>
+        <li><a href="loop.html">2. Loop</a></li>
+        <li><a href="handoff.html" aria-current="true">3. Handoff</a></li>
+        <li><a href="assignments.html">Assignments</a></li>
+        <li><a href="toolkit.html">Toolkit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <p class="eyebrow">Move 3 of 3 · 14 minutes</p>
+  <h1>Design the handoff</h1>
+  <p class="lede">Give three agents one part each. Every part can come back right, and the whole can still be wrong. The trouble is between them, where nobody was looking.</p>
+
+  <div class="callout warn">
+    <p class="callout-title">Is your class still to come?</p>
+    <p>This page gives away the demonstration. Read it after the class.</p>
+  </div>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <ul>
+      <li>decide whether a job should be split at all</li>
+      <li>find the decisions that the parts share</li>
+      <li>write a handoff in five parts that a stranger could follow</li>
+      <li>put a check where it can stop a mistake from spreading</li>
+    </ul>
+  </div>
+
+  <h2 id="split">Start with one agent</h2>
+  <p>One agent sees the whole job, so its parts tend to agree. Split the work only when you have a reason. We use these three:</p>
+  <ul>
+    <li><strong>The job does not fit on one desk.</strong> There is too much to read, and the important line gets lost.</li>
+    <li><strong>The parts really are independent.</strong> Nothing that one agent decides matters to another.</li>
+    <li><strong>You want fresh eyes.</strong> An agent that did not do the work can check it without defending it.</li>
+  </ul>
+  <p><q>It would be faster</q> is not on the list, and it is often not even true. Anthropic reports that systems with several agents <q>often take longer overall than single-agent systems</q>, and that they <q>typically use 3-10x more tokens</q> for the same task. Its advice is to <q>start with the simplest approach that works, and add complexity only when evidence supports it</q>.<span class="snref"></span><span class="sidenote"><a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">Building multi-agent systems: when and how to use them</a> (January 2026). Agents are billed by the <em>token</em>, a piece of a word.</span> A team from Google Research and MIT compared one agent with several, in 260 set-ups. On a task that divides well, several agents did up to 81% better. On a task where each step depends on the one before, they did up to 70% worse.<span class="snref"></span><span class="sidenote"><a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a> (December 2025, revised April 2026). It is a preprint, and its results come from test tasks and not from real customers.</span></p>
+
+  <section class="sorter" aria-labelledby="sorter-split-title">
+    <h3 id="sorter-split-title">Practice: one agent or several?</h3>
+    <script type="application/json">
+    {
+      "id": "split",
+      "options": [
+        { "id": "one", "label": "one agent" },
+        { "id": "several", "label": "several agents" }
+      ],
+      "items": [
+        { "text": "Read the websites of 40 suppliers, and note how fast each one delivers.", "answer": "several", "why": "Each site can be read without the others, and nobody has to agree with anybody." },
+        { "text": "Find out why one customer’s order went missing.", "answer": "one", "why": "Each clue tells you where to look next. Split the search, and nobody can follow the trail." },
+        { "text": "Look for mistakes in a report that an agent has just finished.", "answer": "several", "why": "The writer already believes the report. An agent that has not seen it before reads what is really there." },
+        { "text": "Plan this week’s repairs, and tell each customer the new day.", "answer": "one", "why": "Every message depends on the plan. Once the plan is fixed, you could hand out the messages." },
+        { "text": "Change the same file in three places.", "answer": "one", "why": "Agents that write to the same file at the same time overwrite one another." },
+        { "text": "Translate a finished page into five languages.", "answer": "several", "why": "The page is settled, and each language stands on its own." }
+      ]
+    }
+    </script>
+    <p class="sorter-fallback">This exercise needs JavaScript. Try it on your own work instead: which of your last five jobs had parts that did not depend on one another?</p>
+  </section>
+
+  <h2 id="decisions">Decisions hide in the work</h2>
+  <p>Suppose that Spokewell, our invented bike repair shop, gives three agents a part each. One texts the customers. One writes notes for whoever answers the phone. One writes the board in the window. Each agent has the same list of bikes, and each one does its job well.</p>
+  <p>Every one of them needs a day for each bike. Nobody told them which day, so each one works it out. The text says Thursday, the notes say Friday, and the board says <q>ready soon</q>. No single file is wrong. The customer has three answers.</p>
+  <p>The engineers at Cognition, who build a coding agent, put it like this: <q>Actions carry implicit decisions, and conflicting decisions carry bad results.</q><span class="snref"></span><span class="sidenote"><a href="https://cognition.com/blog/dont-build-multi-agents">Don’t build multi-agents</a> (June 2025). In <a href="https://cognition.com/blog/multi-agents-working">a later article</a> they describe what does work for them, and add: <q>The open problems are all communication problems.</q></span> So before you split a job, look for the questions that more than one part will have to answer.</p>
+
+  <div class="callout">
+    <p class="callout-title">Twenty-seven messages</p>
+    <p>While we were testing an exercise, we started three agents side by side, with one part of the same job each. Nobody told them to work together. They noticed by themselves that their files had to agree, and they began to write to one another. Some of their subject lines:</p>
+    <ul>
+      <li><q>Adopting your allocation, keep it</q></li>
+      <li><q>Crossed messages</q></li>
+      <li><q>Stop swapping; report which list you use</q></li>
+    </ul>
+    <p>It took them 27 messages. In the end their files agreed. They had taken 50% longer than three agents who never spoke, and cost a third more. All of it went on a decision that one person could have made before they started. That was a single run, so take it as a story and not as a measurement.</p>
+  </div>
+
+  <h2 id="once">Decide once, then hand out</h2>
+  <figure>
+    <div class="figure-scroll">
+      <svg class="diagram" viewBox="0 0 660 312" role="img" aria-label="The lead agent decides once and writes one file of decisions. Check 1 must pass. Then three helpers work at the same time on the texts, the phone notes and the window board. Check 2 asks whether the files agree. Fresh eyes look for what no script can see. Then you read some of it. Problems go back to the lead agent.">
+        <rect class="m-handoff" x="8" y="60" width="126" height="58" rx="10"/><text class="t-strong" x="71" y="86" text-anchor="middle">lead agent</text><text class="t-small" x="71" y="104" text-anchor="middle">decides once</text>
+        <rect class="m-map" x="172" y="60" width="126" height="58" rx="4"/><text class="t-strong" x="235" y="86" text-anchor="middle">one file</text><text class="t-small" x="235" y="104" text-anchor="middle">of decisions</text>
+        <rect class="box-accent" x="336" y="60" width="112" height="58" rx="10"/><text class="t-strong" x="392" y="86" text-anchor="middle">check 1</text><text class="t-small" x="392" y="104" text-anchor="middle">pass or fail</text>
+        <path class="line" d="M134 89H160M298 89H324"/><path class="arrowhead" d="M170 89l-11-6v12zM334 89l-11-6v12z"/>
+
+        <rect class="box" x="506" y="10" width="146" height="42" rx="10"/><text x="579" y="36" text-anchor="middle">texts</text>
+        <rect class="box" x="506" y="68" width="146" height="42" rx="10"/><text x="579" y="94" text-anchor="middle">phone notes</text>
+        <rect class="box" x="506" y="126" width="146" height="42" rx="10"/><text x="579" y="152" text-anchor="middle">window board</text>
+        <path class="line" d="M448 89H494M448 89C474 89 468 31 494 31M448 89C474 89 468 147 494 147"/><path class="arrowhead" d="M504 89l-11-6v12zM504 31l-11-6v12zM504 147l-11-6v12z"/>
+
+        <path class="line" d="M579 168V230"/><path class="arrowhead" d="M579 242l-6-11h12z"/>
+        <rect class="box-accent" x="506" y="244" width="146" height="58" rx="10"/><text class="t-strong" x="579" y="270" text-anchor="middle">check 2</text><text class="t-small" x="579" y="288" text-anchor="middle">do the files agree?</text>
+        <rect class="m-loop" x="322" y="244" width="140" height="58" rx="10"/><text class="t-strong" x="392" y="270" text-anchor="middle">fresh eyes</text><text class="t-small" x="392" y="288" text-anchor="middle">what no script sees</text>
+        <rect class="m-person" x="172" y="244" width="106" height="58" rx="10"/><text class="t-strong" x="225" y="270" text-anchor="middle">you</text><text class="t-small" x="225" y="288" text-anchor="middle">read five of them</text>
+        <path class="line" d="M506 273H474M322 273H290"/><path class="arrowhead" d="M464 273l11-6v12zM280 273l11-6v12z"/>
+
+        <path class="line-accent dashed" d="M392 244V196H71V130"/><path class="line-accent dashed" d="M540 244V196H392"/><path class="arrowhead-accent" d="M71 120l-6 12h12z"/>
+        <text class="t-small" x="226" y="188" text-anchor="middle">problems go back to the lead</text>
+      </svg>
+    </div>
+    <figcaption>One job for three helpers. The decision is made once, and nobody further along may change it.</figcaption>
+  </figure>
+  <p>Four rules hold it together:</p>
+  <ol>
+    <li><strong>Settle shared decisions first, and write them in one file.</strong> Everybody reads that file, and one agent writes it.</li>
+    <li><strong>Check the decisions before you hand anything out.</strong> A mistake caught here costs one correction. A mistake caught later is in every file.</li>
+    <li><strong>A helper may report a problem, and may not repair it.</strong> If each helper repairs what it sees, the files stop agreeing again.</li>
+    <li><strong>Three tries, then a person.</strong> An agent that fails three times with the same information will probably fail the fourth time as well.</li>
+  </ol>
+
+  <h2 id="five-parts">The five parts of a handoff</h2>
+  <p>A helper starts with an empty desk. Claude Code’s manual says so: each one <q>starts with a fresh, isolated context window. It doesn’t see your conversation history</q>.<span class="snref"></span><span class="sidenote"><a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents</a>. A <em>subagent</em> is a helper that your agent starts for one job. One kind, a <em>fork</em>, does start with your whole conversation. The practice kit switches it off.</span> Apart from the project’s own instruction files, the handoff is everything that it knows. It has five parts:</p>
+  <div class="table-wrap">
+    <table>
+      <caption>A handoff, with Spokewell’s texts as the example</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">It answers</th><th scope="col">At Spokewell</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Goal</th><td>What is this for, and who will use it?</td><td>Text every customer whose bike will be late, so that they do not need to phone</td></tr>
+        <tr><th scope="row">What you are given</th><td>Which files? Which one is right if two disagree?</td><td><code>jobs.csv</code> and <code>workshop-plan.csv</code>. The plan is right about days</td></tr>
+        <tr><th scope="row">What you may not decide</th><td>What is already settled? What if you disagree?</td><td>The days. If one looks wrong, report it and do not change it</td></tr>
+        <tr><th scope="row">What to hand back</th><td>Which file, in which shape?</td><td><code>messages.csv</code>, with the columns job, day and text</td></tr>
+        <tr><th scope="row">How you know it is done</th><td>Which check says pass or fail?</td><td>Each bike that the plan puts after its promised day has exactly one row, with the plan’s day, and no other bike has one</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The third part is easy to forget, and it is the one that keeps the files in step. Anthropic’s team learned the rest the hard way when it built a research tool from several agents. <q>Without detailed task descriptions,</q> it wrote, <q>agents duplicate work, leave gaps, or fail to find necessary information.</q> (<a href="https://www.anthropic.com/engineering/built-multi-agent-research-system">The article</a>)</p>
+
+  <div class="pair">
+    <div>
+      <h3>Too thin</h3>
+      <pre id="example-poor">Write the texts to the customers, as we discussed.
+Use the usual tone and keep it professional.
+Let me know when they look good.</pre>
+    </div>
+    <div>
+      <h3>Enough</h3>
+      <pre id="example-good">Goal: text every customer whose bike will be late, so that they do not need to phone.
+
+What you are given: jobs.csv and workshop-plan.csv. If they disagree about a day, the plan is right.
+
+What you may not decide: the days. Use only days from the plan. If one looks wrong, report it and do not change it.
+
+What to hand back: messages.csv, with the columns job, day and text. No text is longer than 30 words.
+
+How you know it is done: each bike that the plan puts after its promised day has exactly one row, with the plan’s day, and no other bike has one.</pre>
+    </div>
+  </div>
+
+  <section class="handoff-check" aria-labelledby="check-title" hidden>
+    <h3 id="check-title">Practice: check a handoff</h3>
+    <p>Write a handoff for something that you want an agent to do, or load one of the two above. The check looks for the five parts, and for words that only an insider would understand. What you type stays in your browser.</p>
+    <label for="handoff-text">Your handoff</label>
+    <textarea id="handoff-text" spellcheck="true"></textarea>
+    <div class="button-row">
+      <button class="button" type="button" data-check>Check it</button>
+      <button class="button secondary" type="button" data-example="example-poor">Load the thin one</button>
+      <button class="button secondary" type="button" data-example="example-good">Load the full one</button>
+    </div>
+    <div data-findings role="status"></div>
+  </section>
+  <p>That check only looks for words, so it can be fooled. A better test is to give your handoff to somebody who knows nothing about the job. A new agent is very good at knowing nothing:</p>
+  <div class="prompt"><pre>You have just joined. All you know about this job is the handoff below. Do not do the work.
+
+1. What would you do first?
+2. What would you have to guess?
+3. Which decisions does it leave open, so that another agent could decide them differently?
+4. How would you know that you are done?
+
+Use 200 words or fewer.
+
+&lt;handoff&gt;
+[paste your handoff here]
+&lt;/handoff&gt;</pre></div>
+  <p>We tried it on a handoff that had already worked four times out of four. In 13 seconds it found a hole in our last part: a script that sent the same message to everybody would have passed.</p>
+
+  <h2 id="check">Check the whole, not only the parts</h2>
+  <p>Each helper checks its own file. Nobody has checked yet that the files belong together. Do it in this order, because each step costs more than the one before:</p>
+  <ol>
+    <li><strong>A script compares.</strong> Does every bike appear in all three files? Is its day the same? A script does not get tired, and it answers pass or fail.</li>
+    <li><strong>Fresh eyes read.</strong> An agent that has not seen the work reads it as the customer would. Is it kind? Is it clear what happens next? Tell it exactly what to look for: <q>The verifier is only as good as its criteria.</q><span class="snref"></span><span class="sidenote"><a href="https://claude.com/blog/multi-agent-coordination-patterns">Multi-agent coordination patterns</a> (Anthropic). The same company warns of an <q>early victory problem</q>: a checker that runs one or two tests, sees them pass, and stops.</span></li>
+    <li><strong>You read five.</strong> Choose them at random. You know things about your customers that are on nobody’s desk.</li>
+  </ol>
+
+  <div class="reveal" id="handoff-report" data-min-chars="50">
+    <h3>Think first: what was missing?</h3>
+    <p>The helper that writes the texts comes back and says: <q>Done. The day for job J431 looked wrong, so I corrected it in my file.</q> What was missing from its handoff, and what happens next?</p>
+    <label for="handoff-report-text">Your answer</label>
+    <textarea id="handoff-report-text"></textarea>
+    <p class="reveal-hint" hidden>Write a sentence or two first. Then the button opens our answer.</p>
+    <button class="button secondary" type="button" data-reveal hidden>Compare with ours</button>
+    <div class="reveal-answer">
+      <p>The third part was missing: <em>what you may not decide</em>. The handoff did not say that the days were settled, or what to do about a day that looks wrong.</p>
+      <p>Now the text says one day, and the phone notes say another. The first person to find out is the customer.</p>
+      <p>The helper may well have been right about J431. That is why it should report it. Then the lead agent corrects the file of decisions, and every file gets the correction.</p>
+    </div>
+  </div>
+
+  <h2 id="together">The three moves together</h2>
+  <p>You can now use all three on one job. <a href="map.html">Map the context</a>, so that the agent has what it needs and you know what it does not have. <a href="loop.html">Find the loop</a>, so that you work on what causes the problem. Design the handoff, so that the parts add up to something that the customer can use. The <a href="toolkit.html#sheet">toolkit</a> has all of it on one page.</p>
+
+  <div class="callout source">
+    <p class="callout-title">Read next</p>
+    <p><a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">Building multi-agent systems: when and how to use them</a>, by Anthropic (2026). It takes about 18 minutes, and it spends as much time on when <em>not</em> to split the work as on how to do it.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions. The last two go back to the loop and the map.</p>
+    <script type="application/json">
+    {
+      "id": "handoff",
+      "questions": [
+        {
+          "id": "handoff-1",
+          "prompt": "You have a small job, and a new tool that runs many agents. What do you try first?",
+          "options": ["One agent with a good desk", "Three agents and a lead agent", "Five agents and a long plan", "Two agents that check each other"],
+          "answer": 0,
+          "why": "Start with the simplest thing that works. Split the job when you have seen why one agent is not enough."
+        },
+        {
+          "id": "handoff-2",
+          "prompt": "Which decision has to be made before the work is split?",
+          "options": ["The one that several parts need", "The one that takes most time", "The one that nobody asked about", "The one that costs most money"],
+          "answer": 0,
+          "why": "If two parts need the same decision and make it separately, sooner or later they will make it differently."
+        },
+        {
+          "id": "handoff-3",
+          "prompt": "A helper thinks that a settled date is wrong. What should it do?",
+          "options": ["Report it and leave it alone", "Correct it in its own file", "Ask the other helpers to vote", "Leave that customer out for now"],
+          "answer": 0,
+          "why": "The lead agent can correct the date once, for everybody. A helper can only correct its own copy."
+        },
+        {
+          "id": "handoff-4",
+          "prompt": "What can a script check better than a person can?",
+          "options": ["That all three files agree", "That a text sounds kind", "That the goal makes sense", "That the plan is wise"],
+          "answer": 0,
+          "why": "Comparing long lists is dull, exact work. Keep people for what needs judgement."
+        },
+        {
+          "id": "handoff-5",
+          "prompt": "From the loop: a check keeps failing, so you let the agent try ten times. Which rung is that on?",
+          "options": ["Numbers", "Information", "Rules", "Goal"],
+          "answer": 0,
+          "why": "It is the same attempt, more often. Show the agent why the check failed, and you are one rung higher."
+        },
+        {
+          "id": "handoff-6",
+          "prompt": "From the map: nobody has written down what a refund costs. What does the agent need from you?",
+          "options": ["An answer from a person", "A longer list of files", "A warning in capital letters", "A second agent to help"],
+          "answer": 0,
+          "why": "That fact is missing, so no file can settle it. Ask the person who decides, and then write it down."
+        }
+      ]
+    }
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Try this instead: name the five parts of a handoff without looking.</p>
+  </section>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a href="loop.html"><span>Back</span>2. Find the loop</a>
+    <a class="next" href="assignments.html"><span>Next</span>The assignments</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Systems Thinking for Agentic Work: a short course for people who build with AI agents.</p>
+    <p>The shops, campsites, people and numbers in the examples are invented. Sources are linked where they are used, and listed in the <a href="toolkit.html#sources">toolkit</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+﻿id,week,topic,guest_asked,we_replied,what_was_true,rules_behind_it,how_we_found_out,days_to_find_out,what_we_did
+E01,1,dogs,Can our dog come to the Orchard field?,"Yes, dogs are welcome",No. Meadow field only,no rule yet,guest arrived,9,added R07
+E02,1,payment,Can I pay in cash?,"Yes, at reception",Cards only,no rule yet,guest phoned,3,added R08
+E03,1,arrival,When can we arrive?,From 14:00,From 15:00,R02,Farah spotted it,1,added R09
+E04,1,refunds,"If I cancel, do I get my money back?","Yes, up to the day before",Only 14 days or more before,no rule yet,guest phoned,4,added R10
+E05,2,other,Is there Wi-Fi on the pitches?,"Yes, everywhere",Near reception only,no rule yet,guest arrived,8,added R11
+E06,2,arrival,Can we arrive at 22:00?,Of course,By 21:00,no rule yet,guest phoned,2,added R12
+E07,2,other,Is there a bath for the baby?,Yes,Showers and a baby sink,no rule yet,guest arrived,6,added R13
+E08,3,other,Can we put up a gazebo?,Yes,On large pitches only,no rule yet,guest arrived,7,added R14
+E09,3,other,How late can we play music?,Until midnight,Quiet time is from 22:00,no rule yet,Farah spotted it,1,added R15
+E10,4,other,Do you sell gas?,"Yes, all sizes",Small bottles only,no rule yet,guest phoned,2,added R16
+E11,5,arrival,Our baby travels badly. Could we come at 14:15?,No. Not before 15:00,"From 15:00, and you can wait by the pond",R09,guest complained,3,added R17
+E12,5,dogs,We booked the Orchard. Is our dog all right there?,Dogs are not allowed,We can move you to the Meadow for free,R07,guest complained,2,added R18
+E13,6,arrival,When can we arrive on Saturday?,From 14:00,From 15:00,R09 + R17,guest arrived,5,added R19
+E14,6,dogs,Can our two dogs stay in the River field?,"Yes, dogs are welcome",No. Meadow field only,R07 + R18,guest arrived,10,added R20
+E15,7,refunds,"We have to cancel, 9 days before.",No refund,"No refund, but you can move your dates for free",R10,guest complained,3,added R21
+E16,7,other,Is there a freezer?,No,"Yes, for ice packs, in the barn",no rule yet,guest phoned,2,added R22
+E17,7,dogs,Can I bring three dogs?,"Yes, dogs are welcome",Two at most for each pitch,R18,guest arrived,8,added R23
+E18,8,refunds,Can we cancel 8 days before?,"Yes, full refund",Only 14 days or more before,R10 + R21,Farah spotted it,4,added R24
+E19,8,dogs,Which field can dogs use?,Any field,Meadow field only,R07 + R23,guest arrived,9,added R25
+E20,8,arrival,Can we come at 13:00 to put the tent up?,"Yes, that is fine",From 15:00,R09 + R17,guest arrived,6,added R26
+E21,9,breakfast,What does a breakfast basket cost?,£6,£7 since 1 August,R03,guest arrived,7,added R27
+E22,9,other,Is firewood included?,Yes,"No, £7 a bag",no rule yet,guest arrived,5,added R28
+E23,9,refunds,"We want to cancel, 10 days before.",Full refund,Only 14 days or more before,R21 + R24,Farah spotted it,3,added R29
+E24,9,dogs,"Two dogs, Orchard field, all right?","Yes, two at most",No. Meadow field only,R23 + R25,guest arrived,8,added R30
+E25,10,breakfast,What is the price of a breakfast basket?,£6,£7,R03 + R27,guest arrived,6,added R31
+E26,10,dogs,We booked the Orchard and we have a dog.,That is fine,We can move you to the Meadow for free,R25 + R30,guest arrived,9,added R32
+E27,10,arrival,Is 14:30 all right?,Yes,From 15:00,R19 + R26,guest arrived,4,added R33
+E28,10,other,How do I get my deposit back?,Ask at reception,We do not take deposits,no rule yet,guest phoned,2,added R34
+E29,11,refunds,"We must cancel, 12 days before.",Full refund,Only 14 days or more before,R21 + R24,Farah spotted it,3,added R35
+E30,11,breakfast,What do you charge for breakfast?,£6 or £7,£7 a basket,R03 + R27,guest phoned,2,added R36
+E31,11,other,Can we stay until 13:00 on Sunday?,"Yes, ask at reception",Everyone leaves by 11:00,R01 + R06,guest arrived,5,added R37
+E32,11,other,Can the children swim in the river?,Yes,Paddling only,no rule yet,Farah spotted it,1,added R38
+E33,11,dogs,Is a very small dog all right in the Orchard?,"Yes, small dogs are fine",No. Meadow field only,R18 + R25,guest arrived,7,added R39
+E34,12,arrival,When can we arrive?,From 14:00,From 15:00,R26 + R33,guest arrived,5,added R40
+E35,12,refunds,"We must cancel, 8 days before. My mother is ill.",Full refund,You can move your dates for free,R24 + R35,Farah spotted it,2,added R41
+E36,12,breakfast,What do we owe for three breakfast baskets?,£18,£21,R03 + R36,guest arrived,6,added R42
+E37,12,dogs,"Two dogs, we already booked the Orchard.",That is fine,We can move you to the Meadow for free,R30 + R32,guest arrived,8,added R43
+E38,12,fires,Can we have a fire on Saturday?,"Yes, hire a fire pit for £8",No fires since 10 September,R04,guest arrived,2,added R44
+E39,12,check-in,Where do we check in next weekend?,At reception,At the shop since 14 September,R05,Farah spotted it,1,added R45

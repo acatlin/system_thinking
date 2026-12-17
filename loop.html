@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Find the loop · Systems Thinking for Agentic Work</title>
+<meta name="description" content="Find out why a problem keeps coming back: go down four levels, draw the loop, tell a quick fix from a pile-up, and choose the change that cuts it. With a bike shop that you can run.">
+<link rel="stylesheet" href="assets/css/course.css">
+<script src="assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Systems Thinking <span>for Agentic Work</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="map.html">1. Map</a></li>
+        <li><a href="loop.html" aria-current="true">2. Loop</a></li>
+        <li><a href="handoff.html">3. Handoff</a></li>
+        <li><a href="assignments.html">Assignments</a></li>
+        <li><a href="toolkit.html">Toolkit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <p class="eyebrow">Move 2 of 3 · 15 minutes</p>
+  <h1>Find the loop</h1>
+  <p class="lede">When you have solved the same problem three times, stop solving it. Something is making it for you, and you can find out what.</p>
+
+  <div class="callout warn">
+    <p class="callout-title">Is your class still to come?</p>
+    <p>This page gives away the demonstration. Read it after the class.</p>
+  </div>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <ul>
+      <li>go from one event down to what causes it</li>
+      <li>draw a loop, and say whether it feeds itself or corrects itself</li>
+      <li>spot a quick fix that makes things worse later</li>
+      <li>choose a change that cuts the loop</li>
+    </ul>
+  </div>
+
+  <h2 id="calls">Sixty-four phone calls</h2>
+  <p>Spokewell is an invented bike repair shop with two mechanics. Odile, who runs it, has a request for an agent:</p>
+  <blockquote>
+    <p>Customers keep phoning to ask whether their bike is ready. It is driving us mad. Please build a page where they can type in their job number and see the status of their repair, so that they stop calling.</p>
+  </blockquote>
+  <p>The agent builds a tidy page in about two minutes. It does what Odile asked. Now look at last week, when the phone rang 64 times. <strong>How many of those calls would the page have stopped?</strong> Make a guess before you read on.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Why the phone rang 64 times last week</caption>
+      <thead><tr><th scope="col">What was true when they phoned</th><th scope="col">Calls</th><th scope="col">Would the page have stopped the call?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The bike was late, or was going to be, and nobody had told them</th><td>43</td><td>No. The page says <q>waiting</q>, and they knew that</td></tr>
+        <tr><th scope="row">The bike was ready, and nobody had told them</th><td>9</td><td>Yes, if they looked</td></tr>
+        <tr><th scope="row">Something else, such as <q>Do you sell lights?</q></th><td>12</td><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Nine, at best. The page works, and the phone keeps ringing. The request named a symptom, and the agent treated it. To do better, Odile has to find out what is making the calls.</p>
+
+  <h2 id="levels">Go down four levels</h2>
+  <p>What you notice first is an <em>event</em>. Think of it as the tip of an <a href="toolkit.html#iceberg">iceberg</a>: most of what matters is under the water.<span class="snref"></span><span class="sidenote">Many people teach this picture, and nobody agrees on who drew it first. The <a href="https://donellameadows.org/systems-thinking-resources/">Donella Meadows Project</a> has a good short version.</span></p>
+  <div class="table-wrap">
+    <table>
+      <caption>The four levels of the iceberg</caption>
+      <thead><tr><th scope="col">Level</th><th scope="col">Ask</th><th scope="col">At Spokewell</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Event</th><td>What happened?</td><td>The phone rang while Tam was fixing a wheel</td></tr>
+        <tr><th scope="row">Pattern</th><td>What keeps happening?</td><td>About 13 calls a day, and two in three are about a late bike</td></tr>
+        <tr><th scope="row">Structure</th><td>How is the work set up, so that this is what you get?</td><td>Every customer is promised three days. When the plan slips, nobody tells them. The mechanics answer the phone</td></tr>
+        <tr><th scope="row">Belief</th><td>What must people think, for this to seem sensible?</td><td><q>If customers want to know, they will ring.</q></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each level explains the one above it. So a fix on one level lasts only until the level below makes the problem again. The status page was a fix for the event.</p>
+
+  <h2 id="pile">Watch the pile</h2>
+  <p>The calls are a symptom. The thing to watch is the pile of unfinished bikes. Every pile works in the same way: it grows as long as more comes in than goes out.</p>
+  <figure>
+    <div class="figure-scroll">
+      <svg class="diagram" viewBox="0 0 640 130" role="img" aria-label="Nine new bikes a day flow into a pile of 58 waiting bikes. 8.7 finished bikes a day flow out.">
+        <text class="t-title" x="100" y="46" text-anchor="middle">9 a day</text><text class="t-small" x="100" y="90" text-anchor="middle">new bikes</text>
+        <path class="line" d="M20 64H206"/><path class="arrowhead" d="M218 64l-14-7v14z"/>
+        <rect class="box" x="222" y="14" width="196" height="102" rx="10"/>
+        <path class="m-loop" d="M223 50h194v56a9 9 0 0 1-9 9H232a9 9 0 0 1-9-9z"/>
+        <text class="t-title" x="320" y="82" text-anchor="middle">58 bikes waiting</text>
+        <text class="t-title" x="528" y="46" text-anchor="middle">8.7 a day</text><text class="t-small" x="528" y="90" text-anchor="middle">finished bikes</text>
+        <path class="line" d="M418 64H606"/><path class="arrowhead" d="M620 64l-14-7v14z"/>
+      </svg>
+    </div>
+    <figcaption>One day of work at Spokewell. The names for this are a <em>stock</em> (the pile) and its two <em>flows</em>.</figcaption>
+  </figure>
+  <p>Nobody would notice a gap like that in a day. After eight weeks there are 20 more bikes on the floor, and not 12, because the gap itself grows.</p>
+  <p>It sounds obvious, and it is easy to get wrong. Researchers told students at MIT’s business school how fast a bathtub, or a bank account, filled and emptied, and asked them to draw the level. Their average score on the simplest version was 77%. On a harder one it was 48%.<span class="snref"></span><span class="sidenote">Booth Sweeney and Sterman, <a href="https://web.mit.edu/jsterman/www/Bathtub.pdf">Bathtub Dynamics</a> (2000).</span></p>
+
+  <h2 id="draw">Draw the loop</h2>
+  <p>Write down the things that change, and join them with arrows. Give each arrow a sign:</p>
+  <ul>
+    <li><strong>+</strong> means the same direction. More of this leads to more of that than there would have been.</li>
+    <li><strong>−</strong> means the opposite direction. More of this leads to less of that than there would have been.</li>
+  </ul>
+  <figure>
+    <div class="figure-scroll">
+      <svg class="diagram" viewBox="0 0 640 330" role="img" aria-label="A loop of four links. Late bikes lead to more calls, plus. Calls lead to fewer minutes at the bench, minus. Minutes at the bench lead to more bikes finished, plus. Bikes finished lead to fewer late bikes, minus. Two minus signs, so the loop is R: it feeds itself.">
+        <path class="line" d="M392 42Q500 52 527 132"/><path class="arrowhead" d="M531 144l-9-11 11-4z"/>
+        <path class="line" d="M530 190Q505 278 414 290"/><path class="arrowhead" d="M402 291l12-7 1 12z"/>
+        <path class="line" d="M238 290Q135 278 111 200"/><path class="arrowhead" d="M108 188l9 11-11 3z"/>
+        <path class="line" d="M110 142Q135 52 226 42"/><path class="arrowhead" d="M238 41l-12 7-1-12z"/>
+
+        <rect class="box" x="246" y="20" width="148" height="44" rx="10"/><text class="t-strong" x="320" y="47" text-anchor="middle">late bikes</text>
+        <rect class="box" x="456" y="146" width="148" height="44" rx="10"/><text class="t-strong" x="530" y="173" text-anchor="middle">calls</text>
+        <rect class="box" x="246" y="268" width="148" height="44" rx="10"/><text class="t-strong" x="320" y="295" text-anchor="middle">minutes at the bench</text>
+        <rect class="box" x="36" y="146" width="148" height="44" rx="10"/><text class="t-strong" x="110" y="173" text-anchor="middle">bikes finished</text>
+
+        <text class="sign" x="548" y="128" text-anchor="middle">+</text>
+        <text class="sign" x="424" y="316" text-anchor="middle">−</text>
+        <text class="sign" x="90" y="214" text-anchor="middle">+</text>
+        <text class="sign" x="216" y="28" text-anchor="middle">−</text>
+
+        <text class="loop-name" x="320" y="162" text-anchor="middle">R</text>
+        <text class="t-small" x="320" y="182" text-anchor="middle">it feeds itself</text>
+      </svg>
+    </div>
+    <figcaption>The loop behind the calls. Start anywhere and read it aloud, all the way round.</figcaption>
+  </figure>
+  <p>Read it aloud. More late bikes, more calls. More calls, fewer minutes at the bench. Fewer minutes, fewer bikes finished. Fewer bikes finished, more late bikes.</p>
+  <p>Now count the minus signs.<span class="snref"></span><span class="sidenote">The rule is from <a href="https://thesystemsthinker.com/causal-loop-construction-the-basics/">Colleen Lannon</a>. She writes <em>s</em> and <em>o</em>, for same and opposite, where we write + and −.</span></p>
+  <ul>
+    <li><strong>None, or an even number:</strong> the loop feeds itself. Call it <strong>R</strong>, for <a href="toolkit.html#r-loop">reinforcing</a>. Each turn makes the next one bigger, for better or for worse.</li>
+    <li><strong>An odd number:</strong> the loop corrects itself. Call it <strong>B</strong>, for <a href="toolkit.html#b-loop">balancing</a>. It pulls things back to a level, as a thermostat does.</li>
+  </ul>
+  <p>This loop has two minus signs, so it is R. Nobody at Spokewell is slow or careless. The loop makes the calls by itself.</p>
+  <p>Three tips from people who draw a lot of these:<span class="snref"></span><span class="sidenote">Daniel Kim, <a href="https://thesystemsthinker.com/guidelines-for-drawing-causal-loop-diagrams-2/">Guidelines for drawing causal loop diagrams</a>.</span></p>
+  <ul>
+    <li><strong>Use things that can go up and down.</strong> <q>Late bikes</q> can. <q>The phone rang</q> cannot.</li>
+    <li><strong>Leave things out.</strong> You are <q>not trying to draw out the whole system – only what is critical to the theme being addressed</q>.</li>
+    <li><strong>Mark what is slow.</strong> Write <q>later</q> on a link that takes weeks to show. Delays are where people are fooled.</li>
+  </ul>
+
+  <h2 id="quick-fix">The quick fix and the pile-up</h2>
+  <p>Loops often come in pairs: one helps now, and the other does harm later. Here is a pair that you may know from your own work. An agent gives a wrong answer. You correct it in the chat, and the next answer is right.</p>
+  <figure>
+    <div class="figure-scroll">
+      <svg class="diagram" viewBox="0 0 640 320" role="img" aria-label="Two loops that share wrong answers and corrections in the chat. The quick fix, B: more wrong answers lead to more corrections, plus, and corrections lead to fewer wrong answers now, minus. The pile-up, R: more corrections leave less time to fix the desk, minus. Less time leaves more mistakes on the desk, minus, and this link is slow. Mistakes on the desk lead to more wrong answers, plus.">
+        <path class="line" d="M176 62Q320 6 458 56"/><path class="arrowhead" d="M470 61l-13-1 4-11z"/>
+        <path class="line" d="M458 112Q320 158 186 116"/><path class="arrowhead" d="M174 112l13 0-3 11z"/>
+        <path class="line" d="M530 112V222"/><path class="arrowhead" d="M530 236l-6-13h12z"/>
+        <path class="line" d="M438 262H214"/><path class="arrowhead" d="M200 262l13-6v12z"/>
+        <path class="line" d="M108 236V126"/><path class="arrowhead" d="M108 112l-6 13h12z"/>
+        <path class="line-strong" d="M318 250v24M326 250v24"/>
+
+        <rect class="box" x="28" y="64" width="160" height="46" rx="10"/><text class="t-strong" x="108" y="92" text-anchor="middle">wrong answers</text>
+        <rect class="box" x="450" y="64" width="162" height="46" rx="10"/><text class="t-strong" x="531" y="92" text-anchor="middle">corrections in the chat</text>
+        <rect class="box" x="450" y="238" width="162" height="46" rx="10"/><text class="t-strong" x="531" y="266" text-anchor="middle">time to fix the desk</text>
+        <rect class="box" x="28" y="238" width="160" height="46" rx="10"/><text class="t-strong" x="108" y="266" text-anchor="middle">mistakes on the desk</text>
+
+        <text class="sign" x="456" y="40" text-anchor="middle">+</text>
+        <text class="sign" x="200" y="140" text-anchor="middle">−</text>
+        <text class="sign" x="550" y="222" text-anchor="middle">−</text>
+        <text class="sign" x="216" y="246" text-anchor="middle">−</text>
+        <text class="sign" x="88" y="134" text-anchor="middle">+</text>
+        <text class="t-small" x="322" y="294" text-anchor="middle">later</text>
+
+        <text class="loop-name" x="320" y="78" text-anchor="middle">B</text><text class="t-small" x="320" y="96" text-anchor="middle">the quick fix</text>
+        <text class="loop-name" x="320" y="194" text-anchor="middle">R</text><text class="t-small" x="320" y="212" text-anchor="middle">the pile-up</text>
+      </svg>
+    </div>
+    <figcaption>The upper loop helps today. The lower one is slower, and it brings the problem back.</figcaption>
+  </figure>
+  <p>That is the <strong>quick fix</strong>, and it is a B loop: more wrong answers, more corrections, fewer wrong answers. But the mistake is still on the agent’s desk, and the minutes that you spent on corrections were not spent there. So it comes back, and it brings others. That is the <strong>pile-up</strong>, and it is an R loop.</p>
+  <p>Daniel Kim calls the pattern <a href="https://thesystemsthinker.com/fixes-that-fail-oiling-the-squeaky-wheel-again-and-again/">fixes that fail</a>: <q>The relief is usually temporary, however, and the symptom returns, often worse than before.</q></p>
+  <p>This does not mean that you should never use a quick fix. A customer is waiting, so correct the answer. Then correct the desk <em>before</em> you ask for anything else. Mitchell Hashimoto, who builds tools for programmers, makes it a rule: <q>anytime you find an agent makes a mistake, you take the time to engineer a solution such that the agent never makes that mistake again.</q> (<a href="https://mitchellh.com/writing/my-ai-adoption-journey">His article</a>)</p>
+  <div class="table-wrap roomy">
+    <table>
+      <caption>More quick fixes, and what they pile up</caption>
+      <thead><tr><th scope="col">What you see</th><th scope="col">The quick fix</th><th scope="col">What piles up</th><th scope="col">A change that cuts the loop</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A check keeps failing</th><td>Tell the agent to make it pass, and it weakens the check</td><td>Faults that nobody sees</td><td>The agent sees why the check failed, and may not edit the check</td></tr>
+        <tr><th scope="row">A long chat gets confused</th><td>Explain it again</td><td>Text on the desk, with less attention for each line</td><td>Write down what was decided, and start a new chat with that</td></tr>
+        <tr><th scope="row">Reviews take all day</th><td>Skim them</td><td>Mistakes that you approved, and that come back as work</td><td>Give the agent a check that it can run before you look</td></tr>
+        <tr><th scope="row">Customers keep asking the same thing</th><td>Answer faster</td><td>Customers whom nobody has told</td><td>Tell them before they ask</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The last row has a name: <a href="toolkit.html#failure-demand">failure demand</a>, or <q>demand caused by a failure to do something or do something right for the customer</q>.<span class="snref"></span><span class="sidenote">The term is John Seddon’s. See <a href="https://beyondcommandandcontrol.com/failure-demand/">Vanguard’s explanation</a>. Vanguard sells advice on this subject, so treat its figures as its own.</span> It is work that exists only because something went wrong earlier. An agent that answers it faster makes it cheaper to keep.</p>
+
+  <h2 id="ladder">Where to push</h2>
+  <p>You could change a loop in several places, and some of them work much better than others. We sort them onto a <a href="toolkit.html#ladder">ladder</a> with four rungs. As a rule, the higher ones change more, and people resist them more.<span class="snref"></span><span class="sidenote">This is our short version. Donella Meadows’ <a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/">original list</a> has twelve places, and it is worth your time.</span></p>
+  <div class="table-wrap roomy">
+    <table>
+      <caption>The ladder, from the lowest rung to the highest</caption>
+      <thead><tr><th scope="col">Rung</th><th scope="col">What you change</th><th scope="col">At Spokewell</th><th scope="col">With an agent</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">numbers</th><td>The same thing, but more, less, faster or louder</td><td>Answer each call faster</td><td>A bigger model. <q>BE CAREFUL</q> in capitals</td></tr>
+        <tr><th scope="row">information</th><td>Who finds out what, and when</td><td>Tell customers before they ask</td><td>The agent sees at once that its check has failed</td></tr>
+        <tr><th scope="row">rules</th><td>Who may do what</td><td>Promise only a day that the plan can keep</td><td>Only one agent may change the plan</td></tr>
+        <tr><th scope="row">goal</th><td>What everyone is trying to achieve</td><td>Not <q>fewer calls</q> but <q>nobody needs to ask</q></td><td>Not <q>tickets closed</q> but <q>customers who got what they came for</q></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Most of us stop at the first rung. Meadows calls it parameters: <q>Probably 90, no 95, no 99 percent of our attention goes to parameters, but there’s not a lot of leverage in them.</q> For the second rung she tells a story about a row of identical houses. Some had the electric meter in the basement, and some had it in the front hall, where people walked past it all day. Those in the second group used 30 percent less electricity. Same prices, same houses, different information.</p>
+  <p>She begins that story with <q>the story goes</q>, so enjoy it as a story. She also gives two warnings. Her list is <q>not a recipe</q>. And people often find the right place, and then push it in the wrong direction. Keep the second warning in mind for the shop below.</p>
+
+  <section class="sorter" aria-labelledby="sorter-rungs-title">
+    <h3 id="sorter-rungs-title">Practice: which rung is it on?</h3>
+    <p>Each of these is a change to how you work with an agent.</p>
+    <script type="application/json">
+    {
+      "id": "rungs",
+      "options": [
+        { "id": "numbers", "label": "numbers" },
+        { "id": "information", "label": "information" },
+        { "id": "rules", "label": "rules" },
+        { "id": "goal", "label": "goal" }
+      ],
+      "items": [
+        { "text": "Write NEVER in capitals in front of an instruction that the agent keeps missing.", "answer": "numbers", "why": "The same instruction, only louder." },
+        { "text": "After every edit, the agent is shown which tests now fail.", "answer": "information", "why": "Somebody who did not know now finds out, and in time to act on it." },
+        { "text": "Use the large model where you used the small one.", "answer": "numbers", "why": "More power for the same job, with the same desk. It can help, and it can hide a desk that needs work." },
+        { "text": "Only the lead agent may change the file of decisions.", "answer": "rules", "why": "It changes who may do what." },
+        { "text": "Count the customers who solved their problem, and stop counting the tickets that were closed.", "answer": "goal", "why": "What you count is what everyone works towards, and that includes the agents." },
+        { "text": "Put the number of open questions on a screen that the whole team walks past.", "answer": "information", "why": "Nothing else has changed, but now everybody sees the pile while it is still small." },
+        { "text": "A person has to approve any refund over £50.", "answer": "rules", "why": "It limits what the agent may do alone." },
+        { "text": "Let the agent try five times, and not three, before it gives up.", "answer": "numbers", "why": "The same attempt, more often. If nothing new reaches the agent in between, expect the same result." }
+      ]
+    }
+    </script>
+    <p class="sorter-fallback">This exercise needs JavaScript. The table above has two examples for each rung.</p>
+  </section>
+
+  <h2 id="shop">Try it on the shop</h2>
+  <p>Here is Spokewell as a small model. It starts on the Monday after the week with 64 calls. A busy fortnight comes in weeks 9 and 10. Before you click, guess: which change helps most, and which one makes things worse?</p>
+
+  <section class="sim" aria-labelledby="sim-title">
+    <h3 id="sim-title">Practice: run the bike shop</h3>
+    <div class="sim-fallback">
+      <p>The shop runs with JavaScript. Without it, here are the results.</p>
+      <div class="table-wrap roomy">
+        <table id="shop-results">
+          <caption>One change at a time, for twenty weeks</caption>
+          <thead><tr><th scope="col">Change</th><th scope="col">Waiting in week 8</th><th scope="col">Waiting in week 20</th><th scope="col">Turned away</th></tr></thead>
+          <tbody>
+            <tr data-change="nothing"><th scope="row">Change nothing</th><td>78</td><td>113</td><td>156</td></tr>
+            <tr data-change="faster"><th scope="row">Answer each call a minute faster</th><td>65</td><td>113</td><td>113</td></tr>
+            <tr data-change="page"><th scope="row">Build the status page</th><td>98</td><td>113</td><td>194</td></tr>
+            <tr data-change="mechanic"><th scope="row">Hire a third mechanic for two weeks</th><td>0</td><td>108</td><td>0</td></tr>
+            <tr data-change="tell"><th scope="row">Tell customers before they ask</th><td>26</td><td>51</td><td>0</td></tr>
+            <tr data-change="promise"><th scope="row">Promise a day that the plan can keep</th><td>31</td><td>78</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <p>What to notice:</p>
+  <ul>
+    <li><strong>Faster calls buy two days.</strong> The loop still runs, so the shop is full two days later than if you change nothing.</li>
+    <li><strong>The status page makes it worse.</strong> It is on a good rung, and it pushes the wrong way. The mechanics have to keep it up to date, and here that takes four minutes for each bike. That time comes from the one place that has none to spare.</li>
+    <li><strong>The third mechanic works, until the next busy fortnight.</strong> Relief like that is worth paying for if you use it to change the loop.</li>
+    <li><strong>Telling customers first cuts a link.</strong> A late bike no longer makes a call, so the pile shrinks by itself.</li>
+  </ul>
+  <p><strong>How far can you trust this?</strong> It is a sketch, and every number in it is invented. We checked how much it depends on our guesses. If the status page took less than about a minute and a half for each bike, it would be a little better than doing nothing, and the shop would still fill up. If more than about a third of the customers who were told phoned all the same, telling them first would stop working. Promising a day that the plan can keep works only because the 58 customers who are already waiting get a new day too. If they kept the old one, the pile would grow again after the busy fortnight. The model also leaves out customers who give up and go to another shop.</p>
+
+  <div class="reveal" id="loop-own" data-min-chars="80">
+    <h3>Think first: a loop of your own</h3>
+    <p>Choose a problem in your own work that you have fixed more than once. Write its links, one on each line, like this: <q>late bikes → calls (+)</q>. Then write R or B.</p>
+    <label for="loop-own-text">Your loop</label>
+    <textarea id="loop-own-text"></textarea>
+    <p class="reveal-hint" hidden>Write two or three links first. Then the button opens six questions.</p>
+    <button class="button secondary" type="button" data-reveal hidden>Check it with six questions</button>
+    <div class="reveal-answer">
+      <ol>
+        <li>Can everything in your list go up and down? <q>The meeting</q> cannot. <q>Hours in meetings</q> can.</li>
+        <li>Does the last link arrive where the first one started?</li>
+        <li>Count the minus signs. Does your letter fit?</li>
+        <li>Which link is a guess? Find out about that one first.</li>
+        <li>Where is the delay?</li>
+        <li>Which link would you cut, and which rung is that on?</li>
+      </ol>
+    </div>
+  </div>
+
+  <p>Then get a second opinion. An agent knows nothing about your shop, and it is good at finding the weak link in an argument:</p>
+  <div class="prompt"><pre>I think that a loop keeps bringing this problem back. Argue with me before I change anything.
+
+The problem: [one sentence]
+My links, each with + (same direction) or - (opposite direction):
+- [this] -> [that] (+)
+- [that] -> [something else] (-)
+I call it: [R, it feeds itself / B, it corrects itself]
+The change I want to make: [one sentence]
+
+1. Does the loop close, and does my label fit the signs? Count the minus signs.
+2. Which link is the weakest claim? What would I look at to find out if it is false?
+3. What have I left out that matters more than something I put in? Name one thing.
+4. Does my change cut a link, or does it only slow the loop down?
+5. What would I see within two weeks if my change is not working?
+
+Use 200 words or fewer.</pre></div>
+
+  <div class="callout source">
+    <p class="callout-title">Read next</p>
+    <p><a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/">Leverage Points: Places to Intervene in a System</a>, by Donella Meadows. It takes about 40 minutes, it is funny, and it is the best argument we know for looking past the first rung.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions. The last one goes back to the map.</p>
+    <script type="application/json">
+    {
+      "id": "loop",
+      "questions": [
+        {
+          "id": "loop-1",
+          "prompt": "A loop has three plus signs and one minus sign. What is it?",
+          "options": ["B, so it corrects itself", "R, so it corrects itself", "B, so it feeds itself", "R, so it feeds itself"],
+          "answer": 0,
+          "why": "One is an odd number, so the loop is B. It pulls things back to a level."
+        },
+        {
+          "id": "loop-2",
+          "prompt": "You correct an agent in the chat every day, and the same mistake returns. What is piling up?",
+          "options": ["Mistakes on its desk", "Messages in the chat", "Minutes between the replies", "Models to choose from"],
+          "answer": 0,
+          "why": "The chat repairs one reply. Whatever caused the mistake is still on the desk, next to the mistakes that you had no time for."
+        },
+        {
+          "id": "loop-3",
+          "prompt": "Which of these changes is on the information rung?",
+          "options": ["Show the agent its failed check", "Give the agent two more tries", "Let one agent write the files", "Ask for twice as much detail"],
+          "answer": 0,
+          "why": "The agent finds out something that it did not know, in time to act on it. More tries and more detail are numbers, and who may write the files is a rule."
+        },
+        {
+          "id": "loop-4",
+          "prompt": "Each day a few more bikes come in than go out. What does the pile do?",
+          "options": ["It grows, day after day", "It stays about the same", "It grows and then stops", "It shrinks, only very slowly"],
+          "answer": 0,
+          "why": "A pile grows for as long as more comes in than goes out, even when the gap is small."
+        },
+        {
+          "id": "loop-5",
+          "prompt": "The status page did what Odile asked. Why did it stop so few calls?",
+          "options": ["Most callers had late bikes", "Most callers had no computer", "The agent left jobs out", "The page was not finished"],
+          "answer": 0,
+          "why": "A customer with a late bike wants to know when it will be ready. The page said that it was still waiting."
+        },
+        {
+          "id": "loop-6",
+          "prompt": "From the map: an agent finds a gap. Where does its warning often get lost?",
+          "options": ["Between chat and file", "Between desk and room", "Between prompt and model", "Between paper and source"],
+          "answer": 0,
+          "why": "The chat holds the warning. The file that the customer gets often does not. Read both."
+        }
+      ]
+    }
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Try this instead: cover the page, and draw Spokewell’s loop with its signs.</p>
+  </section>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a href="map.html"><span>Back</span>1. Map the context</a>
+    <a class="next" href="handoff.html"><span>Next</span>3. Design the handoff</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Systems Thinking for Agentic Work: a short course for people who build with AI agents.</p>
+    <p>The shops, campsites, people and numbers in the examples are invented. Sources are linked where they are used, and listed in the <a href="toolkit.html#sources">toolkit</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
