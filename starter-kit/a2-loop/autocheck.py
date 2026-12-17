@@ -110,6 +110,9 @@ def main() -> int:
     if command in ("on", "off"):
         return switch(command == "on")
     if command == "try":
+        if not facts():
+            print("First put your facts in desk-next/facts.md, with one on each line, like this: - dogs: Meadow field only")
+            return 1
         print("A draft with an old price would get this answer:\n")
         print(problem_with(BAD_DRAFT, "out/02.md") or "Nothing: the check let it through.")
         return 0

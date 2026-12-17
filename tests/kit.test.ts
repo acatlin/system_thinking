@@ -262,6 +262,7 @@ describe("the kit's checkers", () => {
     withCopy((kit) => {
       const desk = join(kit, "a2-loop/desk-next");
       mkdirSync(join(desk, "out"));
+      assert.match(run(kit, "a2-loop/autocheck.py", "try").output, /First put your facts in desk-next\/facts\.md/u);
       writeFileSync(join(desk, "facts.md"), "# Facts\n\n- the boat's colour: blue, and it's for hire\n");
       const draft = (fact: string): number | null => {
         writeFileSync(join(desk, "out/01.md"), `ANSWER: See below.\nFACT: ${fact}\n\nHello ...\n`);
